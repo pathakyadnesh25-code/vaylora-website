@@ -1,0 +1,532 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+
+  <meta name="description" content="Explore the VAYLORA collection. Discover contemporary T-shirts, shirts and hoodies designed for everyday style.">
+
+  <title>Shop All | VAYLORA — Wear Your World</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement">
+    <p>THE NEW STANDARD OF EVERYDAY STYLE</p>
+    <span>DISCOVER VAYLORA <span class="announcement-arrow">↗</span></span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="top">
+
+    <button
+      class="icon-button menu-toggle"
+      id="menuToggle"
+      aria-label="Open menu"
+      aria-expanded="false"
+      type="button"
+    >☰</button>
+
+    <a class="logo" href="./index.html#top" aria-label="VAYLORA home">
+      VAYLORA<span class="logo-dot">.</span>
+      <small>WEAR YOUR WORLD.</small>
+
+      <span class="founder-signature">
+        <span class="founder-role">CEO &amp; FOUNDER</span>
+        <span class="founder-name">YADNESH R. PATHAK</span>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="./index.html#top">Home</a>
+      <a href="./index.html#collections">Collections</a>
+      <a href="./shop.html" aria-current="page">Shop</a>
+      <a href="./index.html#story">Our Story</a>
+      <a href="./index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-link" href="#shop">Explore</a>
+
+      <button
+        class="bag-button"
+        id="openCart"
+        aria-label="Open shopping bag"
+        type="button"
+      >
+        BAG <span id="cartCount">0</span>
+      </button>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- SHOP HERO -->
+    <section class="shop-hero">
+
+      <div class="shop-hero-image"></div>
+      <div class="shop-hero-shade"></div>
+
+      <div class="shop-hero-content reveal">
+
+        <p class="eyebrow light">THE VAYLORA COLLECTION</p>
+
+        <h1>
+          Find your<br>
+          <em>everyday style.</em>
+        </h1>
+
+        <p>
+          Discover considered essentials, modern silhouettes
+          and timeless pieces made to move with you.
+        </p>
+
+        <a href="#shop" class="button button-light">
+          EXPLORE THE COLLECTION <span>↘</span>
+        </a>
+
+      </div>
+
+      <div class="hero-side-label">VAYLORA / THE COLLECTION</div>
+
+    </section>
+
+    <!-- SHOP INTRODUCTION -->
+    <section class="shop-intro section-padding reveal">
+
+      <p class="eyebrow">A MORE PERSONAL KIND OF STYLE</p>
+
+      <h2>
+        The pieces you reach for.<br>
+        <em>Again and again.</em>
+      </h2>
+
+      <p>
+        Explore everyday T-shirts, refined shirts and relaxed
+        layers. Find the pieces that feel like you.
+      </p>
+
+    </section>
+
+    <!-- CATEGORY COLLECTIONS -->
+    <section class="shop-categories section-padding">
+
+      <div class="section-heading reveal">
+
+        <div>
+          <p class="eyebrow">EXPLORE BY CATEGORY</p>
+          <h2>Find your <em>edit.</em></h2>
+        </div>
+
+      </div>
+
+      <div class="shop-category-grid">
+
+        <a
+          href="#shop"
+          class="shop-category-card"
+          data-shop-filter="T-Shirts"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+            alt="VAYLORA everyday T-shirts"
+            loading="lazy"
+          >
+
+          <div class="shop-category-overlay">
+            <span>01 / EVERYDAY ESSENTIALS</span>
+            <h3>T-Shirts</h3>
+            <b>DISCOVER ↗</b>
+          </div>
+        </a>
+
+        <a
+          href="#shop"
+          class="shop-category-card"
+          data-shop-filter="Shirts"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
+            alt="VAYLORA modern shirts"
+            loading="lazy"
+          >
+
+          <div class="shop-category-overlay">
+            <span>02 / REFINED STYLE</span>
+            <h3>Shirts</h3>
+            <b>DISCOVER ↗</b>
+          </div>
+        </a>
+
+        <a
+          href="#shop"
+          class="shop-category-card"
+          data-shop-filter="Hoodies"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
+            alt="VAYLORA relaxed hoodies"
+            loading="lazy"
+          >
+
+          <div class="shop-category-overlay">
+            <span>03 / OFF-DUTY COMFORT</span>
+            <h3>Hoodies</h3>
+            <b>DISCOVER ↗</b>
+          </div>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- COMPLETE PRODUCT SHOP -->
+    <section class="shop-section section-padding" id="shop">
+
+      <div class="section-heading reveal">
+
+        <div>
+          <p class="eyebrow">THE COMPLETE COLLECTION</p>
+          <h2>Shop all <em>pieces.</em></h2>
+        </div>
+
+        <p class="section-note">
+          Find something that feels like you.
+        </p>
+
+      </div>
+
+      <!-- SEARCH AND SORT -->
+      <div class="shop-controls reveal">
+
+        <div class="shop-search-box">
+
+          <span aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="shopSearch"
+            placeholder="Search T-shirts, shirts, hoodies..."
+            aria-label="Search products"
+            autocomplete="off"
+          >
+
+        </div>
+
+        <div class="shop-sort-box">
+
+          <label for="shopSort">SORT BY</label>
+
+          <select id="shopSort" aria-label="Sort products">
+
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="shop-toolbar">
+
+        <div class="filters" id="filters" aria-label="Filter products">
+
+          <button
+            class="filter active"
+            data-filter="All"
+            type="button"
+            aria-pressed="true"
+          >ALL</button>
+
+          <button
+            class="filter"
+            data-filter="T-Shirts"
+            type="button"
+            aria-pressed="false"
+          >T-SHIRTS</button>
+
+          <button
+            class="filter"
+            data-filter="Shirts"
+            type="button"
+            aria-pressed="false"
+          >SHIRTS</button>
+
+          <button
+            class="filter"
+            data-filter="Hoodies"
+            type="button"
+            aria-pressed="false"
+          >HOODIES</button>
+
+        </div>
+
+        <span
+          class="product-count"
+          id="productCount"
+          aria-live="polite"
+        >08 PRODUCTS</span>
+
+      </div>
+
+      <p
+        class="shop-result-count"
+        id="shopResultCount"
+        aria-live="polite"
+      >8 products found</p>
+
+      <!-- JAVASCRIPT PRODUCT GRID -->
+      <div class="product-grid" id="productGrid"></div>
+
+    </section>
+
+    <!-- EDITORIAL BANNER -->
+    <section class="editorial">
+
+      <div class="editorial-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=85"
+          alt="Contemporary fashion and personal style"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="editorial-content reveal">
+
+        <p class="eyebrow">THE VAYLORA POINT OF VIEW</p>
+
+        <h2>
+          Your style.<br>
+          <em>Your statement.</em>
+        </h2>
+
+        <p>
+          The best outfit is the one that feels right to you.
+          Explore pieces that let your personality lead.
+        </p>
+
+        <a href="#shop" class="button button-dark">
+          EXPLORE MORE <span>↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- BRAND VALUES -->
+    <section class="values section-padding">
+
+      <div class="value-item reveal">
+        <span>01</span>
+        <h3>Considered style</h3>
+        <p>Versatile pieces designed to work with your everyday wardrobe.</p>
+      </div>
+
+      <div class="value-item reveal">
+        <span>02</span>
+        <h3>Everyday comfort</h3>
+        <p>Comfort and style belong together. Choose what feels right.</p>
+      </div>
+
+      <div class="value-item reveal">
+        <span>03</span>
+        <h3>Your expression</h3>
+        <p>Wear what you love. Make every outfit your own.</p>
+      </div>
+
+    </section>
+
+    <!-- NEWSLETTER / SOCIAL -->
+    <section class="newsletter section-padding reveal">
+
+      <p class="eyebrow">STAY IN THE KNOW</p>
+
+      <h2>
+        Good style. <em>Great updates.</em>
+      </h2>
+
+      <p>
+        Follow our journey and discover what's new at VAYLORA.
+      </p>
+
+      <a class="button button-light" href="./index.html#contact">
+        CONNECT WITH US ↗
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+
+        <a class="logo footer-logo" href="./index.html#top">
+          VAYLORA<span class="logo-dot">.</span>
+        </a>
+
+        <p>WEAR YOUR WORLD.</p>
+
+        <span>Contemporary style for your everyday.</span>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h4>EXPLORE</h4>
+
+        <a href="./index.html#top">Home</a>
+        <a href="./index.html#collections">Collections</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./index.html#story">Our Story</a>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h4>CONNECT</h4>
+
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+          Instagram ↗
+        </a>
+
+        <a href="./index.html#contact">Customer support</a>
+        <a href="./index.html#contact">Order enquiries</a>
+
+      </div>
+
+      <div class="footer-column footer-message">
+
+        <h4>THE VAYLORA EXPERIENCE</h4>
+
+        <p>Discover your style. Make it yours.</p>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.
+      </span>
+
+      <a href="#top">BACK TO TOP ↑</a>
+
+    </div>
+
+  </footer>
+
+  <!-- SHARED CART OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SHOPPING BAG -->
+  <aside
+    class="cart-panel"
+    id="cartPanel"
+    aria-label="Shopping bag"
+  >
+
+    <div class="panel-heading">
+
+      <div>
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h2>Shopping bag</h2>
+      </div>
+
+      <button
+        class="close-button"
+        id="closeCart"
+        aria-label="Close bag"
+        type="button"
+      >×</button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <strong id="subtotal">₹0</strong>
+      </div>
+
+      <p>
+        Delivery charges, if applicable, will be confirmed separately.
+      </p>
+
+      <button
+        class="button button-dark checkout-button"
+        id="checkout"
+        type="button"
+      >
+        ORDER VIA WHATSAPP ↗
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- SIZE SELECTION -->
+  <div class="size-overlay" id="sizeOverlay">
+
+    <div class="size-modal">
+
+      <button
+        class="close-button size-close"
+        id="closeSize"
+        aria-label="Close size selector"
+        type="button"
+      >×</button>
+
+      <p class="eyebrow">MAKE IT YOURS</p>
+
+      <h2>Select your size</h2>
+
+      <p
+        class="selected-product-name"
+        id="selectedProductName"
+      ></p>
+
+      <div class="size-list" id="sizeList"></div>
+
+      <button
+        class="button button-dark size-add-button"
+        id="addToBag"
+        type="button"
+      >
+        ADD TO BAG ↗
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
