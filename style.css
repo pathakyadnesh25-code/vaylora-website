@@ -1538,3 +1538,40 @@ h2 em {
     transition-duration: .01ms !important;
   }
 }
+/* VAYLORA Founder Signature */
+
+.founder-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 7px;
+    text-align: left;
+    animation: founderFade 1.5s ease both;
+}
+
+.founder-role {
+    font-size: 8px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #A58B64;
+    text-transform: uppercase;
+}
+
+.founder-name {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 600;
+    color: #171717;
+    text-transform: uppercase;
+}
+
+@keyframes founderFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
