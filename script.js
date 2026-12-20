@@ -1,183 +1,101 @@
-
 "use strict";
 
-/* =====================================
-   VAYLORA CONFIGURATION
-===================================== */
+/*
+  VAYLORA WEBSITE
+  Replace the WhatsApp number below before accepting real orders.
+  Format: country code + number, without + or spaces.
+*/
 
 const VAYLORA = {
-  // Replace with your real Indian WhatsApp number.
-  // Example: 919876543210
   whatsapp: "919999999999",
-
   currency: "INR"
 };
-
-
-/* =====================================
-   PRODUCT CATALOGUE
-===================================== */
 
 const products = [
   {
     id: 1,
     name: "Essential White Tee",
     category: "T-Shirts",
-    price: 599,
-    badge: "BESTSELLER",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL"]
+    price: 549,
+    tag: "BESTSELLER",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 2,
-    name: "Everyday Black Tee",
+    name: "Classic Black Tee",
     category: "T-Shirts",
-    price: 649,
-    badge: "NEW",
-    image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL", "XXL"]
+    price: 599,
+    tag: "EVERYDAY",
+    image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 3,
-    name: "Refined Casual Shirt",
-    category: "Shirts",
-    price: 999,
-    badge: "NEW ARRIVAL",
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL"]
+    name: "Relaxed Beige Tee",
+    category: "T-Shirts",
+    price: 649,
+    tag: "NEW",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 4,
-    name: "Relaxed Fit Hoodie",
-    category: "Hoodies",
-    price: 1299,
-    badge: "LIMITED",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL"]
+    name: "Everyday Graphic Tee",
+    category: "T-Shirts",
+    price: 699,
+    tag: "VAYLORA EDIT",
+    image: "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 5,
-    name: "Minimal Everyday Tee",
-    category: "T-Shirts",
-    price: 549,
-    badge: "",
-    image: "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL"]
+    name: "Modern Casual Shirt",
+    category: "Shirts",
+    price: 999,
+    tag: "REFINED",
+    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 6,
-    name: "Modern Overshirt",
+    name: "Minimal Everyday Shirt",
     category: "Shirts",
-    price: 1199,
-    badge: "",
-    image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
-    sizes: ["M", "L", "XL"]
+    price: 1099,
+    tag: "NEW",
+    image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 7,
-    name: "Signature Hoodie",
+    name: "Relaxed Comfort Hoodie",
     category: "Hoodies",
-    price: 1399,
-    badge: "SIGNATURE",
-    image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL"]
+    price: 1299,
+    tag: "COMFORT",
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 8,
-    name: "Classic Cotton Tee",
-    category: "T-Shirts",
-    price: 699,
-    badge: "",
-    image: "https://images.unsplash.com/photo-1583743814966-8936f37f4678?auto=format&fit=crop&w=800&q=85",
-    sizes: ["S", "M", "L", "XL", "XXL"]
+    name: "Classic Everyday Hoodie",
+    category: "Hoodies",
+    price: 1399,
+    tag: "VAYLORA EDIT",
+    image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85"
   }
 ];
 
+const $ = (id) => document.getElementById(id);
 
-/* =====================================
-   WEBSITE STATE
-===================================== */
+const productGrid = $("productGrid");
+const filters = $("filters");
+const cartPanel = $("cartPanel");
+const overlay = $("overlay");
+const cartItems = $("cartItems");
+const sizeOverlay = $("sizeOverlay");
 
-let activeFilter = "All";
+let cart = loadCart();
 let selectedProduct = null;
 let selectedSize = null;
-let cart = loadCart();
-
-
-/* =====================================
-   ELEMENT REFERENCES
-===================================== */
-
-const productGrid = document.getElementById("productGrid");
-const filters = document.getElementById("filters");
-
-const cartPanel = document.getElementById("cartPanel");
-const overlay = document.getElementById("overlay");
-const cartItems = document.getElementById("cartItems");
-const cartCount = document.getElementById("cartCount");
-const subtotal = document.getElementById("subtotal");
-
-const sizeOverlay = document.getElementById("sizeOverlay");
-const sizeList = document.getElementById("sizeList");
-const selectedProductName = document.getElementById("selectedProductName");
-
-const toast = document.getElementById("toast");
-
-
-/* =====================================
-   HELPER FUNCTIONS
-===================================== */
-
-function formatPrice(amount) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: VAYLORA.currency,
-    maximumFractionDigits: 0
-  }).format(amount);
-}
-
-function getProduct(id) {
-  return products.find(product => product.id === Number(id));
-}
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(showToast.timer);
-
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
-
-
-/* =====================================
-   CART STORAGE
-===================================== */
+let activeFilter = "All";
 
 function loadCart() {
   try {
-    const stored = JSON.parse(
-      localStorage.getItem("vaylora_cart") || "[]"
-    );
-
-    if (!Array.isArray(stored)) return [];
-
-    return stored.filter(item => {
-      const product = products.find(
-        product => product.id === Number(item.productId)
-      );
-
-      return product &&
-        product.sizes.includes(item.size) &&
-        Number.isInteger(Number(item.quantity)) &&
-        Number(item.quantity) > 0;
-    }).map(item => ({
-      productId: Number(item.productId),
-      size: item.size,
-      quantity: Number(item.quantity)
-    }));
+    const saved = JSON.parse(localStorage.getItem("vaylora_cart"));
+    return Array.isArray(saved) ? saved : [];
   } catch (error) {
     return [];
   }
@@ -187,431 +105,347 @@ function saveCart() {
   try {
     localStorage.setItem("vaylora_cart", JSON.stringify(cart));
   } catch (error) {
-    console.error("Unable to save shopping bag:", error);
+    console.warn("Cart could not be saved in this browser.");
   }
 }
 
+function formatPrice(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: VAYLORA.currency,
+    maximumFractionDigits: 0
+  }).format(amount);
+}
 
-/* =====================================
-   DISPLAY PRODUCTS
-===================================== */
+function showToast(message) {
+  const toast = $("toast");
+  if (!toast) return;
 
-function renderProducts() {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+function renderProducts(filter = "All") {
   if (!productGrid) return;
 
-  const visibleProducts = activeFilter === "All"
+  activeFilter = filter;
+
+  const visibleProducts = filter === "All"
     ? products
-    : products.filter(product => product.category === activeFilter);
+    : products.filter(product => product.category === filter);
 
-  productGrid.innerHTML = "";
+  productGrid.innerHTML = visibleProducts.map((product, index) => `
+    <article class="product-card" style="animation-delay:${index * 65}ms">
+      <div class="product-image">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+        <span class="product-tag">${product.tag}</span>
+        <button class="quick-add" data-add="${product.id}">
+          QUICK ADD +
+        </button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">${product.category}</p>
+        <h3 class="product-name">${product.name}</h3>
+        <p class="product-price">${formatPrice(product.price)}</p>
+      </div>
+    </article>
+  `).join("");
 
-  if (visibleProducts.length === 0) {
-    productGrid.textContent = "No products available.";
-    return;
+  const count = $("productCount");
+  if (count) {
+    count.textContent = `${String(visibleProducts.length).padStart(2, "0")} PRODUCTS`;
   }
-
-  visibleProducts.forEach(product => {
-    const card = document.createElement("article");
-    card.className = "product-card";
-
-    const imageWrap = document.createElement("div");
-    imageWrap.className = "product-image-wrap";
-
-    if (product.badge) {
-      const badge = document.createElement("span");
-      badge.className = "product-badge";
-      badge.textContent = product.badge;
-      imageWrap.appendChild(badge);
-    }
-
-    const image = document.createElement("img");
-    image.className = "product-image";
-    image.src = product.image;
-    image.alt = product.name;
-    image.loading = "lazy";
-    imageWrap.appendChild(image);
-
-    const addButton = document.createElement("button");
-    addButton.className = "quick-add";
-    addButton.type = "button";
-    addButton.textContent = "QUICK ADD +";
-    addButton.addEventListener("click", () => {
-      openSizeSelector(product.id);
-    });
-
-    imageWrap.appendChild(addButton);
-
-    const info = document.createElement("div");
-    info.className = "product-info";
-
-    const category = document.createElement("p");
-    category.className = "product-category";
-    category.textContent = product.category.toUpperCase();
-
-    const name = document.createElement("h3");
-    name.className = "product-name";
-    name.textContent = product.name;
-
-    const price = document.createElement("p");
-    price.className = "product-price";
-    price.textContent = formatPrice(product.price);
-
-    info.append(category, name, price);
-    card.append(imageWrap, info);
-    productGrid.appendChild(card);
-  });
 }
 
-
-/* =====================================
-   FILTER PRODUCTS
-===================================== */
-
-filters.addEventListener("click", event => {
-  const button = event.target.closest("[data-filter]");
-
-  if (!button) return;
-
-  activeFilter = button.dataset.filter;
-
-  filters.querySelectorAll(".filter").forEach(filter => {
-    filter.classList.toggle("active", filter === button);
-  });
-
-  renderProducts();
-});
-
-
-/* =====================================
-   COLLECTION SHORTCUTS
-===================================== */
-
-document.querySelectorAll(".collection-card").forEach(card => {
-  card.addEventListener("click", () => {
-    const category = card.dataset.category;
-
-    if (!category) return;
-
-    activeFilter = category;
-
-    filters.querySelectorAll(".filter").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.filter === category
-      );
-    });
-
-    renderProducts();
-  });
-});
-
-
-/* =====================================
-   SIZE SELECTOR
-===================================== */
-
 function openSizeSelector(productId) {
-  selectedProduct = getProduct(productId);
+  selectedProduct = products.find(product => product.id === productId);
   selectedSize = null;
 
   if (!selectedProduct) return;
 
-  selectedProductName.textContent =
+  $("selectedProductName").textContent =
     `${selectedProduct.name} — ${formatPrice(selectedProduct.price)}`;
 
-  sizeList.innerHTML = "";
+  $("sizeList").innerHTML = ["XS", "S", "M", "L", "XL", "XXL"].map(size => `
+    <button class="size-option" data-size="${size}" type="button">${size}</button>
+  `).join("");
 
-  selectedProduct.sizes.forEach(size => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "size-option";
-    button.textContent = size;
-
-    button.addEventListener("click", () => {
-      selectedSize = size;
-
-      sizeList.querySelectorAll(".size-option").forEach(option => {
-        option.classList.toggle("selected", option === button);
-      });
-    });
-
-    sizeList.appendChild(button);
-  });
-
-  sizeOverlay.classList.add("open");
+  sizeOverlay.classList.add("active");
   document.body.classList.add("no-scroll");
 }
 
 function closeSizeSelector() {
-  sizeOverlay.classList.remove("open");
+  sizeOverlay.classList.remove("active");
 
-  if (!cartPanel.classList.contains("open")) {
+  if (!cartPanel.classList.contains("active")) {
     document.body.classList.remove("no-scroll");
   }
 }
 
-document.getElementById("closeSize").addEventListener(
-  "click",
-  closeSizeSelector
-);
-
-sizeOverlay.addEventListener("click", event => {
-  if (event.target === sizeOverlay) {
-    closeSizeSelector();
-  }
-});
-
-document.getElementById("addToBag").addEventListener("click", () => {
-  if (!selectedProduct) return;
-
-  if (!selectedSize) {
-    showToast("Please select your size.");
+function addToCart() {
+  if (!selectedProduct || !selectedSize) {
+    showToast("PLEASE SELECT A SIZE FIRST");
     return;
   }
 
-  addToCart(selectedProduct.id, selectedSize);
-  closeSizeSelector();
-  openCart();
-});
-
-
-/* =====================================
-   ADD AND REMOVE CART ITEMS
-===================================== */
-
-function addToCart(productId, size) {
   const existing = cart.find(item =>
-    item.productId === productId && item.size === size
+    item.id === selectedProduct.id && item.size === selectedSize
   );
 
   if (existing) {
     existing.quantity += 1;
   } else {
     cart.push({
-      productId,
-      size,
+      id: selectedProduct.id,
+      name: selectedProduct.name,
+      price: selectedProduct.price,
+      image: selectedProduct.image,
+      size: selectedSize,
       quantity: 1
     });
   }
 
   saveCart();
   renderCart();
-  showToast("Product added to your bag.");
+  closeSizeSelector();
+  showToast("ADDED TO YOUR BAG");
 }
-
-function removeFromCart(productId, size) {
-  cart = cart.filter(item =>
-    !(item.productId === Number(productId) && item.size === size)
-  );
-
-  saveCart();
-  renderCart();
-}
-
-function getSubtotal() {
-  return cart.reduce((total, item) => {
-    const product = getProduct(item.productId);
-
-    return product
-      ? total + product.price * item.quantity
-      : total;
-  }, 0);
-}
-
-
-/* =====================================
-   DISPLAY SHOPPING BAG
-===================================== */
 
 function renderCart() {
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  $("cartCount").textContent = totalItems;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<p class="empty-cart">Your bag is waiting for something special.</p>`;
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}">
+        <div>
+          <h4>${item.name}</h4>
+          <p>SIZE: ${item.size}</p>
+          <p>QTY: ${item.quantity}</p>
+          <p>${formatPrice(item.price * item.quantity)}</p>
+          <button class="remove-item" data-remove="${item.id}" data-size="${item.size}">
+            REMOVE
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
     0
   );
 
-  cartCount.textContent = totalItems;
-  subtotal.textContent = formatPrice(getSubtotal());
-
-  cartItems.innerHTML = "";
-
-  if (cart.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty-message";
-    empty.textContent = "Your bag is currently empty.";
-    cartItems.appendChild(empty);
-    return;
-  }
-
-  cart.forEach(item => {
-    const product = getProduct(item.productId);
-
-    if (!product) return;
-
-    const row = document.createElement("div");
-    row.className = "cart-item";
-
-    const image = document.createElement("img");
-    image.src = product.image;
-    image.alt = product.name;
-
-    const details = document.createElement("div");
-
-    const name = document.createElement("h3");
-    name.textContent = product.name;
-
-    const size = document.createElement("p");
-    size.textContent = "Size: " + item.size;
-
-    const quantity = document.createElement("p");
-    quantity.textContent = "Quantity: " + item.quantity;
-
-    const price = document.createElement("p");
-    price.textContent = formatPrice(
-      product.price * item.quantity
-    );
-
-    details.append(name, size, quantity, price);
-
-    const remove = document.createElement("button");
-    remove.className = "remove-item";
-    remove.type = "button";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "Remove product");
-
-    remove.addEventListener("click", () => {
-      removeFromCart(product.id, item.size);
-      showToast("Product removed.");
-    });
-
-    row.append(image, details, remove);
-    cartItems.appendChild(row);
-  });
+  $("subtotal").textContent = formatPrice(subtotal);
 }
 
-
-/* =====================================
-   OPEN AND CLOSE SHOPPING BAG
-===================================== */
-
 function openCart() {
-  cartPanel.classList.add("open");
-  overlay.classList.add("open");
-  cartPanel.setAttribute("aria-hidden", "false");
+  cartPanel.classList.add("active");
+  overlay.classList.add("active");
   document.body.classList.add("no-scroll");
 }
 
 function closeCart() {
-  cartPanel.classList.remove("open");
-  overlay.classList.remove("open");
-  cartPanel.setAttribute("aria-hidden", "true");
+  cartPanel.classList.remove("active");
+  overlay.classList.remove("active");
 
-  if (!sizeOverlay.classList.contains("open")) {
+  if (!sizeOverlay.classList.contains("active")) {
     document.body.classList.remove("no-scroll");
   }
 }
 
-document.getElementById("openCart").addEventListener("click", openCart);
-document.getElementById("closeCart").addEventListener("click", closeCart);
-overlay.addEventListener("click", closeCart);
+function removeFromCart(id, size) {
+  cart = cart.filter(item => !(item.id === id && item.size === size));
+  saveCart();
+  renderCart();
+  showToast("ITEM REMOVED");
+}
 
-
-/* =====================================
-   WHATSAPP ORDER
-===================================== */
-
-document.getElementById("checkout").addEventListener("click", () => {
+function checkoutWhatsApp() {
   if (cart.length === 0) {
-    showToast("Your shopping bag is empty.");
+    showToast("YOUR BAG IS EMPTY");
     return;
   }
 
-  const phone = VAYLORA.whatsapp.replace(/\D/g, "");
-
-  if (!phone || phone === "919999999999") {
-    showToast("Add your real WhatsApp number in script.js first.");
+  if (!/^[0-9]{10,15}$/.test(VAYLORA.whatsapp)) {
+    showToast("PLEASE ADD YOUR BUSINESS WHATSAPP NUMBER IN SCRIPT.JS");
     return;
   }
 
-  const lines = cart.map((item, index) => {
-    const product = getProduct(item.productId);
+  const lines = cart.map(item =>
+    `${item.name} | Size: ${item.size} | Qty: ${item.quantity} | ${formatPrice(item.price * item.quantity)}`
+  );
 
-    return [
-      `${index + 1}. ${product.name}`,
-      `Size: ${item.size}`,
-      `Quantity: ${item.quantity}`,
-      `Price: ${formatPrice(product.price * item.quantity)}`
-    ].join("\n");
-  });
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
   const message = [
     "Hello VAYLORA!",
     "",
-    "I want to enquire about placing an order.",
+    "I would like to enquire about placing this order:",
     "",
-    "MY SELECTED PRODUCTS:",
     ...lines,
     "",
-    "Subtotal: " + formatPrice(getSubtotal()),
+    `Subtotal: ${formatPrice(subtotal)}`,
     "",
-    "Please confirm product availability and delivery charges.",
+    "Please confirm product availability, delivery charges and the final order amount.",
     "",
-    "I will share my delivery details after your confirmation.",
-    "",
-    "Thank you!"
+    "My details:",
+    "Name:",
+    "Phone:",
+    "Full delivery address:",
+    "PIN code:"
   ].join("\n");
 
-  const url = "https://wa.me/" + phone +
-    "?text=" + encodeURIComponent(message);
-
+  const url = `https://wa.me/${VAYLORA.whatsapp}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
-});
+}
 
+function setupFilters() {
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
 
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
+    const filter = button.dataset.filter;
 
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
+    filters.querySelectorAll(".filter").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
 
-menuToggle.addEventListener("click", () => {
-  navigation.classList.toggle("open");
-});
-
-navigation.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
+    renderProducts(filter);
   });
-});
 
+  document.querySelectorAll(".collection-card[data-filter]").forEach(card => {
+    card.addEventListener("click", () => {
+      const filter = card.dataset.filter;
 
-/* =====================================
-   FOOTER YEAR
-===================================== */
+      filters.querySelectorAll(".filter").forEach(item => {
+        item.classList.toggle("active", item.dataset.filter === filter);
+      });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+      renderProducts(filter);
+    });
+  });
+}
 
+function setupRevealAnimations() {
+  const revealElements = document.querySelectorAll(".reveal");
 
-/* =====================================
-   KEYBOARD SUPPORT
-===================================== */
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeCart();
-    closeSizeSelector();
-    navigation.classList.remove("open");
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach(element => element.classList.add("visible"));
+    return;
   }
-});
 
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -35px 0px"
+  });
 
-/* =====================================
-   START WEBSITE
-===================================== */
+  revealElements.forEach(element => observer.observe(element));
+}
 
-renderProducts();
-renderCart();
+function setupNavigation() {
+  const menuToggle = $("menuToggle");
+  const navigation = $("navigation");
 
-console.log("VAYLORA website loaded successfully.");
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "×" : "☰";
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  window.addEventListener("scroll", () => {
+    document.querySelector(".header").classList.toggle("scrolled", window.scrollY > 30);
+  }, { passive: true });
+}
+
+function setupEvents() {
+  $("openCart").addEventListener("click", openCart);
+  $("closeCart").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+
+  $("closeSize").addEventListener("click", closeSizeSelector);
+
+  sizeOverlay.addEventListener("click", event => {
+    if (event.target === sizeOverlay) closeSizeSelector();
+  });
+
+  $("addToBag").addEventListener("click", addToCart);
+  $("checkout").addEventListener("click", checkoutWhatsApp);
+
+  productGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
+    if (!button) return;
+
+    openSizeSelector(Number(button.dataset.add));
+  });
+
+  $("sizeList").addEventListener("click", event => {
+    const button = event.target.closest("[data-size]");
+    if (!button) return;
+
+    selectedSize = button.dataset.size;
+
+    $("sizeList").querySelectorAll(".size-option").forEach(option => {
+      option.classList.toggle("selected", option === button);
+    });
+  });
+
+  cartItems.addEventListener("click", event => {
+    const button = event.target.closest("[data-remove]");
+    if (!button) return;
+
+    removeFromCart(Number(button.dataset.remove), button.dataset.size);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeCart();
+      closeSizeSelector();
+    }
+  });
+}
+
+function initialiseWebsite() {
+  $("year").textContent = new Date().getFullYear();
+
+  renderProducts();
+  renderCart();
+  setupFilters();
+  setupNavigation();
+  setupRevealAnimations();
+  setupEvents();
+
+  console.log("VAYLORA premium storefront loaded successfully.");
+}
+
+initialiseWebsite();
