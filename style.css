@@ -1193,3 +1193,348 @@ h2 em {
     transform: none;
   }
 }
+/* ==========================================
+   VAYLORA — CONTINUOUS PREMIUM MOTION SYSTEM
+   ========================================== */
+
+/* Cinematic hero background */
+.hero-image {
+  animation: vayloraHeroDrift 24s ease-in-out infinite alternate !important;
+  will-change: transform;
+}
+
+@keyframes vayloraHeroDrift {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-0.7%, 0.4%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(0.7%, -0.3%, 0);
+  }
+}
+
+/* Gentle moving light over the hero */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,0.045) 48%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: heroLightSweep 13s ease-in-out infinite;
+}
+
+@keyframes heroLightSweep {
+  0%, 15% {
+    background-position: 150% 0;
+  }
+  65%, 100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Refined gold text movement */
+.hero h1 em {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #a58b64 10%,
+    #ead7b5 35%,
+    #a58b64 55%,
+    #d8c19a 75%,
+    #a58b64 95%
+  );
+  background-size: 220% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: goldTextFlow 8s linear infinite;
+}
+
+@keyframes goldTextFlow {
+  to {
+    background-position: 220% center;
+  }
+}
+
+/* Gentle announcement bar detail */
+.announcement {
+  position: relative;
+  overflow: hidden;
+}
+
+.announcement::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18%;
+  left: -25%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.10),
+    transparent
+  );
+  animation: announcementShine 12s ease-in-out infinite;
+}
+
+@keyframes announcementShine {
+  0%, 55% { left: -25%; }
+  85%, 100% { left: 115%; }
+}
+
+/* Navigation refinement */
+.navigation a,
+.header-link {
+  transition: color .35s ease;
+}
+
+.navigation a:hover,
+.header-link:hover {
+  color: var(--gold);
+}
+
+/* Collection cards: subtle continuous image motion */
+.collection-card img {
+  animation: collectionBreathing 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.collection-card:nth-child(2) img {
+  animation-delay: -5s;
+}
+
+.collection-card:nth-child(3) img {
+  animation-delay: -9s;
+}
+
+@keyframes collectionBreathing {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+
+.collection-card:hover img {
+  transform: scale(1.10);
+  animation-play-state: paused;
+}
+
+/* Product card premium hover */
+.product-card {
+  transition: transform .4s ease, filter .4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+}
+
+.product-image {
+  overflow: hidden;
+}
+
+.product-image img {
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.075);
+}
+
+/* Quick add button accent */
+.quick-add {
+  position: absolute;
+  overflow: hidden;
+}
+
+.quick-add::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(165,139,100,.22),
+    transparent
+  );
+  transition: left .7s ease;
+}
+
+.quick-add:hover::after {
+  left: 150%;
+}
+
+/* Editorial image slow cinematic movement */
+.editorial-image img {
+  animation: editorialDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes editorialDrift {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+
+/* Value cards have a subtle lift */
+.value-item {
+  transition: transform .4s ease;
+}
+
+.value-item:hover {
+  transform: translateY(-6px);
+}
+
+.value-item span {
+  display: inline-block;
+  animation: numberFloat 5s ease-in-out infinite;
+}
+
+.value-item:nth-child(2) span {
+  animation-delay: -1.5s;
+}
+
+.value-item:nth-child(3) span {
+  animation-delay: -3s;
+}
+
+@keyframes numberFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Buttons feel responsive */
+.button,
+.bag-button,
+.filter,
+.text-link {
+  transition:
+    transform .35s ease,
+    color .35s ease,
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.button:hover {
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+}
+
+.bag-button:hover {
+  transform: translateY(-2px);
+}
+
+/* Newsletter background glow */
+.newsletter {
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  top: -250px;
+  right: -120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(165,139,100,.17),
+    transparent 70%
+  );
+  animation: newsletterGlow 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes newsletterGlow {
+  from {
+    transform: translate(-30px, 10px) scale(.9);
+  }
+  to {
+    transform: translate(20px, 35px) scale(1.2);
+  }
+}
+
+/* Repeating reveal animation */
+.reveal {
+  transition:
+    opacity .9s cubic-bezier(.2,.7,.2,1),
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Smooth cart and size modal entrance */
+.cart-panel,
+.size-modal,
+.overlay,
+.size-overlay {
+  will-change: transform, opacity;
+}
+
+/* Mobile motion should remain gentle */
+@media (max-width: 760px) {
+  .hero-image {
+    animation-duration: 30s !important;
+  }
+
+  .collection-card img,
+  .editorial-image img {
+    animation-duration: 28s;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+
+  .hero::after {
+    animation-duration: 18s;
+  }
+}
+
+/* Respect visitors who request reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero::after,
+  .hero h1 em,
+  .announcement::after,
+  .collection-card img,
+  .editorial-image img,
+  .value-item span,
+  .newsletter::before {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
