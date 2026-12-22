@@ -2,19 +2,638 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | VAYLORA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100f0d">
+  <meta name="description" content="Get in touch with VAYLORA for product enquiries, order assistance, sizing support and feedback.">
+  <title>Contact Us | VAYLORA — WEAR YOUR WORLD.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+
+  <style>
+    :root {
+      --contact-black: #11100e;
+      --contact-cream: #f6f3ed;
+      --contact-gold: #b99a65;
+      --contact-muted: #77736c;
+      --contact-border: rgba(30, 28, 24, .14);
+    }
+
+    .contact-page {
+      background: var(--contact-cream);
+      color: var(--contact-black);
+    }
+
+    .contact-hero {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(12,11,10,.83), rgba(12,11,10,.30)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=85") center 43% / cover;
+    }
+
+    .contact-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.35), transparent 55%);
+      pointer-events: none;
+    }
+
+    .contact-hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1200px, 90%);
+      margin: auto;
+      padding: 100px 0;
+      color: #fff;
+    }
+
+    .contact-hero-content .eyebrow {
+      letter-spacing: .28em;
+      font-size: 11px;
+    }
+
+    .contact-hero-content h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-size: clamp(65px, 10vw, 120px);
+      line-height: .98;
+      margin: 25px 0;
+    }
+
+    .contact-hero-content h1 em {
+      color: #d4b986;
+      font-weight: 400;
+    }
+
+    .contact-hero-content > p:last-child {
+      color: rgba(255,255,255,.78);
+      max-width: 420px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .contact-intro {
+      text-align: center;
+      padding: 95px 20px 55px;
+    }
+
+    .contact-intro .eyebrow {
+      color: var(--contact-gold);
+      letter-spacing: .24em;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .contact-intro h2 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 58px);
+      margin: 18px 0;
+      line-height: 1.15;
+    }
+
+    .contact-intro h2 em {
+      color: #a68a5e;
+    }
+
+    .contact-intro > p:last-child {
+      color: var(--contact-muted);
+      max-width: 550px;
+      margin: auto;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .contact-layout {
+      max-width: 1200px;
+      margin: auto;
+      padding: 35px 5% 110px;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 85px;
+      align-items: start;
+    }
+
+    .contact-copy {
+      padding-top: 20px;
+    }
+
+    .contact-copy .eyebrow {
+      color: var(--contact-gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .24em;
+    }
+
+    .contact-copy h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 55px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    .contact-copy h2 em {
+      color: #a68a5e;
+    }
+
+    .contact-description {
+      color: var(--contact-muted);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 390px;
+      margin-bottom: 40px;
+    }
+
+    .contact-detail {
+      border-top: 1px solid var(--contact-border);
+      padding: 23px 0;
+    }
+
+    .contact-detail:last-of-type {
+      border-bottom: 1px solid var(--contact-border);
+    }
+
+    .contact-detail > span {
+      display: block;
+      color: var(--contact-muted);
+      font-size: 9px;
+      letter-spacing: .19em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contact-detail p,
+    .contact-detail a {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--contact-black);
+      text-decoration: none;
+    }
+
+    .contact-detail a {
+      display: inline-block;
+      border-bottom: 1px solid var(--contact-gold);
+      padding-bottom: 3px;
+    }
+
+    .contact-detail a:hover {
+      color: #a68a5e;
+    }
+
+    .contact-support-note {
+      margin-top: 30px;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      color: var(--contact-muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .contact-support-note span {
+      color: var(--contact-gold);
+      font-size: 19px;
+    }
+
+    .contact-form {
+      background: #fff;
+      padding: clamp(25px, 5vw, 48px);
+      border: 1px solid rgba(0,0,0,.05);
+      box-shadow: 0 20px 65px rgba(30,25,15,.055);
+    }
+
+    .contact-form-heading {
+      margin-bottom: 30px;
+    }
+
+    .contact-form-heading span {
+      color: var(--contact-gold);
+      font-size: 9px;
+      letter-spacing: .22em;
+      font-weight: 700;
+    }
+
+    .contact-form-heading h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      font-weight: 400;
+      margin: 12px 0 8px;
+    }
+
+    .contact-form-heading p {
+      color: var(--contact-muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .03em;
+      color: #393630;
+    }
+
+    .contact-form .field {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px 14px;
+      background: #faf9f6;
+      border: 1px solid #e9e5dd;
+      border-radius: 0;
+      color: #171612;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .25s, background .25s;
+    }
+
+    .contact-form .field:focus {
+      border-color: var(--contact-gold);
+      background: #fff;
+    }
+
+    .contact-form textarea.field {
+      resize: vertical;
+      min-height: 135px;
+    }
+
+    .contact-form .button {
+      width: 100%;
+      min-height: 55px;
+      margin-top: 5px;
+      letter-spacing: .13em;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .form-note {
+      margin-top: 17px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--contact-muted);
+      line-height: 1.8;
+    }
+
+    .contact-experience {
+      background: #eae5db;
+      padding: 75px 5%;
+    }
+
+    .contact-experience-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .contact-experience-item {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .contact-experience-item .symbol {
+      color: #a68a5e;
+      font-size: 25px;
+      margin-bottom: 17px;
+    }
+
+    .contact-experience-item h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .contact-experience-item p {
+      color: #77736c;
+      font-size: 12px;
+      line-height: 1.9;
+      max-width: 260px;
+      margin: auto;
+    }
+
+    .contact-bottom {
+      text-align: center;
+      padding: 90px 20px;
+      background: #151411;
+      color: #fff;
+    }
+
+    .contact-bottom .eyebrow {
+      color: #c2a578;
+      font-size: 9px;
+      letter-spacing: .25em;
+    }
+
+    .contact-bottom h2 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-size: clamp(36px, 6vw, 65px);
+      margin: 20px 0;
+    }
+
+    .contact-bottom h2 em {
+      color: #c2a578;
+    }
+
+    .contact-bottom p {
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    @media (max-width: 800px) {
+      .contact-hero {
+        min-height: 430px;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-bottom: 75px;
+      }
+
+      .contact-intro {
+        padding-top: 70px;
+      }
+
+      .contact-experience-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .contact-experience {
+        padding: 60px 8%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-hero {
+        min-height: 390px;
+      }
+
+      .contact-hero-content {
+        padding: 75px 0;
+      }
+
+      .contact-form {
+        padding: 25px 19px;
+      }
+
+      .contact-form-heading h3 {
+        font-size: 29px;
+      }
+    }
+  </style>
 </head>
-<body>
-  <div class="announcement"><div class="announcement-track"><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span></div></div>
-  <header class="header" id="top"><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><a class="logo" href="./index.html">VAYLORA<span class="logo-dot">.</span><small>WEAR YOUR WORLD.</small><span class="founder-signature"><b>CEO &amp; FOUNDER</b><b>YADNESH R. PATHAK</b></span></a><nav class="navigation" id="navigation"><a href="./index.html">Home</a><a href="./shop.html">Shop</a><a href="./about.html">Our Story</a><a href="./size-guide.html">Size Guide</a><a class="active" href="./contact.html">Contact</a></nav><div class="header-actions"><a class="header-link" href="./shop.html">EXPLORE</a><a class="bag-button" href="./cart.html">BAG <span id="cartCount">0</span></a></div></header>
+
+<body class="contact-page">
+
+  <div class="announcement">
+    <div class="announcement-track">
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <a class="logo" href="./index.html">
+      VAYLORA<span class="logo-dot">.</span>
+      <small>WEAR YOUR WORLD.</small>
+      <span class="founder-signature">
+        <b>CEO &amp; FOUNDER</b>
+        <b>YADNESH R. PATHAK</b>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="./index.html">Home</a>
+      <a href="./shop.html">Shop</a>
+      <a href="./about.html">Our Story</a>
+      <a href="./size-guide.html">Size Guide</a>
+      <a class="active" href="./contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-link" href="./shop.html">EXPLORE</a>
+      <a class="bag-button" href="./cart.html">BAG <span id="cartCount">0</span></a>
+    </div>
+  </header>
+
   <main>
-    <section class="page-hero contact-hero"><div class="page-hero-shade"></div><div class="page-hero-content reveal"><p class="eyebrow light">WE'RE HERE TO HELP</p><h1>Let's talk<br><em>style.</em></h1><p>Questions, feedback or order enquiries — get in touch.</p></div></section>
-    <section class="contact-layout section-padding"><div class="contact-copy reveal"><p class="eyebrow">CONTACT VAYLORA</p><h2>We'd love to<br><em>hear from you.</em></h2><p>For product questions, size assistance and order enquiries, contact us through WhatsApp.</p><div class="contact-detail"><span>WHATSAPP SUPPORT</span><a id="contactWhatsApp" href="#" target="_blank" rel="noopener">Start a conversation ↗</a></div><div class="contact-detail"><span>RESPONSE</span><p>We'll respond as soon as possible during business hours.</p></div></div>
-      <form class="contact-form reveal" id="contactForm"><label>Your name<input class="field" name="name" required maxlength="80" placeholder="Enter your name"></label><label>Your email<input class="field" name="email" type="email" required placeholder="name@example.com"></label><label>Enquiry type<select class="field" name="topic"><option>Product enquiry</option><option>Order enquiry</option><option>Size assistance</option><option>Feedback</option><option>Other</option></select></label><label>Your message<textarea class="field" name="message" required rows="5" maxlength="1000" placeholder="How can we help?"></textarea></label><button class="button button-dark" type="submit">SEND VIA WHATSAPP ↗</button><p class="form-note">Your message will open in WhatsApp for you to review and send.</p></form>
+
+    <!-- HERO -->
+    <section class="contact-hero">
+      <div class="page-hero-content contact-hero-content reveal">
+        <p class="eyebrow light">THE VAYLORA EXPERIENCE</p>
+        <h1>Let's talk<br><em>style.</em></h1>
+        <p>Every great experience begins with a conversation. We're here to make yours exceptional.</p>
+      </div>
     </section>
+
+    <!-- INTRODUCTION -->
+    <section class="contact-intro reveal">
+      <p class="eyebrow">WE'RE JUST A MESSAGE AWAY</p>
+      <h2>Your experience<br>matters <em>to us.</em></h2>
+      <p>
+        Whether you need help choosing the right fit, have a question about a product,
+        or want to share your experience, we'd love to hear from you.
+      </p>
+    </section>
+
+    <!-- CONTACT DETAILS AND FORM -->
+    <section class="contact-layout">
+
+      <div class="contact-copy reveal">
+        <p class="eyebrow">CONTACT VAYLORA</p>
+
+        <h2>We'd love to<br><em>hear from you.</em></h2>
+
+        <p class="contact-description">
+          Your questions and feedback help us create a better experience.
+          Reach out to us through WhatsApp and our team will assist you.
+        </p>
+
+        <div class="contact-detail">
+          <span>WHATSAPP SUPPORT</span>
+          <a id="contactWhatsApp" href="#" target="_blank" rel="noopener">
+            Start a conversation ↗
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          <span>SUPPORT HOURS</span>
+          <p>Availability and response times will be confirmed through our official support channel.</p>
+        </div>
+
+        <div class="contact-detail">
+          <span>WHAT CAN WE HELP WITH?</span>
+          <p>Products · Orders · Sizing · Feedback · General enquiries</p>
+        </div>
+
+        <div class="contact-support-note">
+          <span>✳</span>
+          <p>
+            We aim to make every interaction thoughtful, simple and helpful.
+            Thank you for being part of VAYLORA.
+          </p>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+
+        <div class="contact-form-heading">
+          <span>GET IN TOUCH</span>
+          <h3>Send us a message.</h3>
+          <p>Fill in the details below. Your message will open in WhatsApp for review.</p>
+        </div>
+
+        <label>
+          Your name
+          <input
+            class="field"
+            type="text"
+            name="name"
+            required
+            maxlength="80"
+            autocomplete="name"
+            placeholder="Enter your full name">
+        </label>
+
+        <label>
+          Your email
+          <input
+            class="field"
+            type="email"
+            name="email"
+            required
+            maxlength="120"
+            autocomplete="email"
+            placeholder="name@example.com">
+        </label>
+
+        <label>
+          Enquiry type
+          <select class="field" name="topic" required>
+            <option value="Product enquiry">Product enquiry</option>
+            <option value="Order enquiry">Order enquiry</option>
+            <option value="Size assistance">Size assistance</option>
+            <option value="Shipping enquiry">Shipping enquiry</option>
+            <option value="Return or refund enquiry">Return or refund enquiry</option>
+            <option value="Feedback">Feedback</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Your message
+          <textarea
+            class="field"
+            name="message"
+            required
+            maxlength="1000"
+            rows="5"
+            placeholder="Tell us how we can help..."></textarea>
+        </label>
+
+        <button class="button button-dark" type="submit">
+          SEND VIA WHATSAPP ↗
+        </button>
+
+        <p class="form-note">
+          Your message will open in WhatsApp. Please review and press send to submit it.
+        </p>
+
+      </form>
+    </section>
+
+    <!-- CUSTOMER EXPERIENCE -->
+    <section class="contact-experience">
+      <div class="contact-experience-inner">
+
+        <div class="contact-experience-item reveal">
+          <div class="symbol">✳</div>
+          <h3>Thoughtful Service</h3>
+          <p>We want every customer interaction to feel personal, clear and helpful.</p>
+        </div>
+
+        <div class="contact-experience-item reveal">
+          <div class="symbol">◇</div>
+          <h3>Style Guidance</h3>
+          <p>Need help with a product or size? Contact us before making your choice.</p>
+        </div>
+
+        <div class="contact-experience-item reveal">
+          <div class="symbol">♡</div>
+          <h3>Your Feedback</h3>
+          <p>Your suggestions help us continuously improve the VAYLORA experience.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BRAND CLOSING -->
+    <section class="contact-bottom reveal">
+      <p class="eyebrow">VAYLORA — WEAR YOUR WORLD.</p>
+      <h2>Style is personal.<br><em>So is our approach.</em></h2>
+      <p>
+        Thank you for choosing VAYLORA. We look forward to connecting with you
+        and being a part of your everyday style.
+      </p>
+    </section>
+
   </main>
-  <footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="logo footer-logo" href="./index.html">VAYLORA<span class="logo-dot">.</span></a><p>WEAR YOUR WORLD.</p><span>Contemporary style for your everyday.</span></div><div class="footer-column"><h4>EXPLORE</h4><a href="./shop.html">Shop</a><a href="./about.html">Our Story</a></div><div class="footer-column"><h4>HELP</h4><a href="./size-guide.html">Size Guide</a><a href="./cart.html">Shopping bag</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <footer class="footer">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="./index.html">
+          VAYLORA<span class="logo-dot">.</span>
+        </a>
+        <p>WEAR YOUR WORLD.</p>
+        <span>Contemporary style for your everyday.</span>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="./shop.html">Shop</a>
+        <a href="./about.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>HELP</h4>
+        <a href="./size-guide.html">Size Guide</a>
+        <a href="./contact.html">Contact Us</a>
+        <a href="./cart.html">Shopping bag</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
 </body>
 </html>
