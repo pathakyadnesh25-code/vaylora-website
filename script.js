@@ -1,132 +1,124 @@
 
 "use strict";
 
-/* ==========================================
-   VAYLORA WEBSITE SETTINGS
-   Replace this WhatsApp number before launch.
-   Format: country code + number, no + or spaces.
-========================================== */
+/* =========================================================
+   VAYLORA — WEBSITE EXPERIENCE
+   Frontend version: Premium storefront
+   Cart storage: Browser localStorage
+   Orders: WhatsApp enquiry (not verified online payment)
+========================================================= */
 
 const VAYLORA = {
-  whatsapp: "919999999999",
+  whatsapp: "919999999999", // Replace with your real WhatsApp number
+  instagram: "#",            // Replace with your Instagram profile URL
   currency: "INR",
   cartKey: "vaylora_cart"
 };
 
-/* ==========================================
-   DEMONSTRATION PRODUCT CATALOGUE
-   Replace sample products, prices and photos
-   with your actual inventory before launch.
-========================================== */
-
 const products = [
   {
-    id: "essential-white-tee",
+    id: "v001",
     name: "Essential White Tee",
-    category: "T-Shirts",
     price: 549,
+    category: "T-Shirts",
     tag: "BESTSELLER",
-    description: "A versatile everyday essential with a clean, understated look. Designed to work effortlessly with your wardrobe.",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85",
-    colours: ["White", "Black", "Beige"],
-    sizes: ["XS", "S", "M", "L", "XL", "XXL"]
-  },
-  {
-    id: "classic-black-tee",
-    name: "Classic Black Tee",
-    category: "T-Shirts",
-    price: 599,
-    tag: "EVERYDAY",
-    description: "A timeless black T-shirt that pairs easily with casual and smart-casual outfits.",
-    image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85",
-    colours: ["Black", "White"],
-    sizes: ["XS", "S", "M", "L", "XL", "XXL"]
-  },
-  {
-    id: "relaxed-beige-tee",
-    name: "Relaxed Beige Tee",
-    category: "T-Shirts",
-    price: 649,
-    tag: "NEW",
-    description: "A relaxed everyday silhouette in a versatile neutral shade.",
-    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85",
-    colours: ["Beige", "White"],
-    sizes: ["XS", "S", "M", "L", "XL", "XXL"]
-  },
-  {
-    id: "graphic-everyday-tee",
-    name: "Everyday Graphic Tee",
-    category: "T-Shirts",
-    price: 699,
-    tag: "VAYLORA EDIT",
-    description: "A casual statement piece for relaxed everyday styling.",
-    image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1000&q=85",
-    colours: ["Black", "White"],
-    sizes: ["XS", "S", "M", "L", "XL", "XXL"]
-  },
-  {
-    id: "modern-casual-shirt",
-    name: "Modern Casual Shirt",
-    category: "Shirts",
-    price: 999,
-    tag: "REFINED",
-    description: "A versatile shirt for days when you want a more polished look.",
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85",
-    colours: ["White", "Blue", "Beige"],
-    sizes: ["S", "M", "L", "XL", "XXL"]
-  },
-  {
-    id: "minimal-everyday-shirt",
-    name: "Minimal Everyday Shirt",
-    category: "Shirts",
-    price: 1099,
-    tag: "NEW",
-    description: "A clean, minimal shirt designed for easy everyday combinations.",
-    image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1000&q=85",
+    description: "A versatile everyday essential with a clean, minimal look.",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
     colours: ["White", "Black"],
-    sizes: ["S", "M", "L", "XL", "XXL"]
+    sizes: ["S", "M", "L", "XL"]
   },
   {
-    id: "relaxed-comfort-hoodie",
+    id: "v002",
+    name: "Classic Black Tee",
+    price: 599,
+    category: "T-Shirts",
+    tag: "ESSENTIAL",
+    description: "A timeless black tee designed for effortless styling.",
+    image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85",
+    colours: ["Black"],
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    id: "v003",
+    name: "Relaxed Beige Tee",
+    price: 649,
+    category: "T-Shirts",
+    tag: "NEW",
+    description: "A relaxed neutral piece for a simple contemporary wardrobe.",
+    image: "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=900&q=85",
+    colours: ["Beige", "White"],
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    id: "v004",
+    name: "Everyday Graphic Tee",
+    price: 699,
+    category: "T-Shirts",
+    tag: "FEATURED",
+    description: "An expressive everyday T-shirt for a confident casual look.",
+    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85",
+    colours: ["Black", "White"],
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    id: "v005",
+    name: "Modern Casual Shirt",
+    price: 999,
+    category: "Shirts",
+    tag: "NEW",
+    description: "A versatile shirt that moves between casual and smart styling.",
+    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85",
+    colours: ["White", "Blue"],
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    id: "v006",
+    name: "Minimal Everyday Shirt",
+    price: 1099,
+    category: "Shirts",
+    tag: "ESSENTIAL",
+    description: "Clean lines and easy styling for everyday occasions.",
+    image: "https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&fit=crop&w=900&q=85",
+    colours: ["Beige", "Black"],
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    id: "v007",
     name: "Relaxed Comfort Hoodie",
-    category: "Hoodies",
     price: 1299,
+    category: "Hoodies",
     tag: "COMFORT",
-    description: "A relaxed layer for comfortable, casual styling.",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85",
-    colours: ["Black", "Grey", "Beige"],
-    sizes: ["S", "M", "L", "XL", "XXL"]
+    description: "A relaxed layer for comfortable everyday dressing.",
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+    colours: ["Grey", "Black"],
+    sizes: ["S", "M", "L", "XL"]
   },
   {
-    id: "classic-everyday-hoodie",
+    id: "v008",
     name: "Classic Everyday Hoodie",
-    category: "Hoodies",
     price: 1399,
-    tag: "VAYLORA EDIT",
-    description: "A versatile hoodie for laid-back days and comfortable layering.",
-    image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85",
-    colours: ["Black", "Grey"],
-    sizes: ["S", "M", "L", "XL", "XXL"]
+    category: "Hoodies",
+    tag: "FEATURED",
+    description: "A versatile wardrobe layer with a timeless silhouette.",
+    image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85",
+    colours: ["Black", "Beige"],
+    sizes: ["S", "M", "L", "XL"]
   }
 ];
 
-/* ==========================================
-   HELPERS
-========================================== */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const $ = (selector, parent = document) => parent.querySelector(selector);
-const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
-
-function money(value) {
+function money(amount) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: VAYLORA.currency,
     maximumFractionDigits: 0
-  }).format(value);
+  }).format(Number(amount) || 0);
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -137,8 +129,8 @@ function escapeHTML(value) {
 
 function getCart() {
   try {
-    const data = JSON.parse(localStorage.getItem(VAYLORA.cartKey) || "[]");
-    return Array.isArray(data) ? data : [];
+    const stored = JSON.parse(localStorage.getItem(VAYLORA.cartKey) || "[]");
+    return Array.isArray(stored) ? stored : [];
   } catch {
     return [];
   }
@@ -150,50 +142,47 @@ function saveCart(cart) {
 }
 
 function findProduct(id) {
-  return products.find(product => product.id === id);
+  return products.find(product => product.id === String(id));
 }
 
 function showToast(message) {
-  let toast = $("#toast");
-
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "toast";
-    toast.className = "toast";
-    toast.setAttribute("role", "status");
-    document.body.appendChild(toast);
-  }
+  const toast = $("#toast");
+  if (!toast) return;
 
   toast.textContent = message;
   toast.classList.add("show");
 
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2600);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-/* ==========================================
-   PRODUCT CARD
-========================================== */
+function updateCartCount() {
+  const count = getCart().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+  const element = $("#cartCount");
+  if (element) element.textContent = count;
+}
+
+/* PRODUCT CARD */
 
 function productCard(product) {
   return `
-    <article class="product-card">
-      <a href="./product.html?id=${encodeURIComponent(product.id)}" class="product-image">
-        <img src="${escapeHTML(product.image)}"
-             alt="${escapeHTML(product.name)}"
-             loading="lazy">
-        <span class="product-tag">${escapeHTML(product.tag)}</span>
+    <article class="product-card" data-product-id="${escapeHTML(product.id)}">
+      <a href="./product.html?id=${encodeURIComponent(product.id)}" class="product-image-wrap">
+        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+        ${product.tag ? `<span class="product-tag">${escapeHTML(product.tag)}</span>` : ""}
       </a>
+      <div class="product-image-wrap-action">
+        <button class="product-add" type="button" data-add-product="${escapeHTML(product.id)}">
+          QUICK ADD
+        </button>
+      </div>
       <div class="product-info">
-        <span class="product-category">${escapeHTML(product.category)}</span>
-        <h3 class="product-name">
-          <a href="./product.html?id=${encodeURIComponent(product.id)}">${escapeHTML(product.name)}</a>
-        </h3>
-        <div class="product-price">${money(product.price)}</div>
-        <div class="product-actions">
-          <a href="./product.html?id=${encodeURIComponent(product.id)}">VIEW DETAILS ↗</a>
+        <a href="./product.html?id=${encodeURIComponent(product.id)}">
+          <h3>${escapeHTML(product.name)}</h3>
+        </a>
+        <div class="product-meta">
+          <span class="product-price">${money(product.price)}</span>
+          <span class="product-category">${escapeHTML(product.category)}</span>
         </div>
       </div>
     </article>
@@ -207,101 +196,264 @@ function renderHomeProducts() {
   container.innerHTML = products.slice(0, 4).map(productCard).join("");
 }
 
-/* ==========================================
-   SHOP SEARCH, FILTERS AND SORTING
-========================================== */
+/* QUICK ADD */
 
-let activeFilter = "All";
-let activeSearch = "";
-let activeSort = "featured";
+function addToCart(productId, size = "M", colour = "") {
+  const product = findProduct(productId);
+  if (!product) {
+    showToast("Product could not be found.");
+    return;
+  }
 
-function renderShopProducts() {
+  const selectedColour = colour || product.colours[0] || "Default";
+  const cart = getCart();
+
+  const existing = cart.find(item =>
+    item.id === product.id &&
+    item.size === size &&
+    item.colour === selectedColour
+  );
+
+  if (existing) {
+    existing.quantity = Math.min(20, (Number(existing.quantity) || 0) + 1);
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      size,
+      colour: selectedColour,
+      quantity: 1
+    });
+  }
+
+  saveCart(cart);
+  showToast(`${product.name} added to your bag.`);
+}
+
+/* QUICK ADD SIZE CHOICE */
+
+function openSizeSelector(productId) {
+  const product = findProduct(productId);
+  if (!product) return;
+
+  const overlay = $("#sizeOverlay");
+
+  if (!overlay) {
+    addToCart(productId, product.sizes[0] || "M");
+    return;
+  }
+
+  overlay.dataset.productId = productId;
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden", "false");
+
+  const options = $(".size-options", overlay);
+  if (options) {
+    options.innerHTML = product.sizes.map((size, index) => `
+      <button type="button" class="${index === 0 ? "selected" : ""}" data-size="${escapeHTML(size)}">
+        ${escapeHTML(size)}
+      </button>
+    `).join("");
+  }
+}
+
+function closeSizeSelector() {
+  const overlay = $("#sizeOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden", "true");
+}
+
+/* CART PAGE */
+
+function renderCartPage() {
+  const container = $("#cartItems");
+  if (!container) return;
+
+  const cart = getCart();
+
+  if (!cart.length) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        <h2>Your bag is waiting.</h2>
+        <p>Explore the collection and find something you love.</p>
+        <a class="button button-dark" href="./shop.html">EXPLORE SHOP</a>
+      </div>
+    `;
+    const total = $("#cartTotal");
+    if (total) total.textContent = money(0);
+    return;
+  }
+
+  container.innerHTML = cart.map((item, index) => `
+    <article class="cart-item" data-cart-index="${index}">
+      <img src="${escapeHTML(item.image || "")}" alt="${escapeHTML(item.name)}">
+      <div>
+        <h3>${escapeHTML(item.name)}</h3>
+        <p>Size: ${escapeHTML(item.size || "M")} · Colour: ${escapeHTML(item.colour || "Default")}</p>
+        <p>${money(item.price)}</p>
+        <div class="cart-quantity">
+          <button type="button" data-cart-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
+          <span>${Number(item.quantity) || 1}</span>
+          <button type="button" data-cart-action="increase" data-index="${index}" aria-label="Increase quantity">+</button>
+          <button type="button" data-cart-action="remove" data-index="${index}">REMOVE</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  const totalAmount = cart.reduce((sum, item) =>
+    sum + (Number(item.price) * (Number(item.quantity) || 1)), 0
+  );
+
+  const total = $("#cartTotal");
+  if (total) total.textContent = money(totalAmount);
+}
+
+function handleCartClick(event) {
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+
+  const index = Number(button.dataset.index);
+  const action = button.dataset.cartAction;
+  const cart = getCart();
+
+  if (!cart[index]) return;
+
+  if (action === "increase") {
+    cart[index].quantity = Math.min(20, (Number(cart[index].quantity) || 1) + 1);
+  } else if (action === "decrease") {
+    cart[index].quantity = (Number(cart[index].quantity) || 1) - 1;
+    if (cart[index].quantity <= 0) cart.splice(index, 1);
+  } else if (action === "remove") {
+    cart.splice(index, 1);
+  }
+
+  saveCart(cart);
+  renderCartPage();
+}
+
+/* WHATSAPP ORDER ENQUIRY */
+
+function createWhatsAppOrder() {
+  const cart = getCart();
+
+  if (!cart.length) {
+    showToast("Your shopping bag is empty.");
+    return;
+  }
+
+  const lines = cart.map((item, index) => {
+    const quantity = Number(item.quantity) || 1;
+    return `${index + 1}. ${item.name}\nSize: ${item.size}\nColour: ${item.colour}\nQty: ${quantity}\nPrice: ${money(item.price * quantity)}`;
+  });
+
+  const total = cart.reduce((sum, item) =>
+    sum + Number(item.price) * (Number(item.quantity) || 1), 0
+  );
+
+  const message = [
+    "Hello VAYLORA!",
+    "",
+    "I would like to enquire about placing this order:",
+    "",
+    ...lines,
+    "",
+    `Estimated product total: ${money(total)}`,
+    "",
+    "Please confirm availability, delivery charges and payment options."
+  ].join("\n");
+
+  const number = VAYLORA.whatsapp.replace(/\D/g, "");
+  if (!number || number === "919999999999") {
+    showToast("Please configure your real WhatsApp number in script.js.");
+    return;
+  }
+
+  window.open(
+    `https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+/* SHOP PAGE */
+
+function setupShop() {
   const grid = $("#productGrid");
   if (!grid) return;
 
-  let visible = products.filter(product => {
-    const matchesCategory =
-      activeFilter === "All" || product.category === activeFilter;
+  const filterContainer = $("#filters");
+  const searchInput = $("#shopSearch") || $("#searchInput");
+  const sortSelect = $("#shopSort") || $("#sortSelect");
 
-    const searchText =
-      `${product.name} ${product.category} ${product.tag}`.toLowerCase();
+  let activeCategory = "All";
+  let searchTerm = "";
+  let sortMode = "featured";
 
-    const matchesSearch = searchText.includes(activeSearch.toLowerCase());
+  const categories = ["All", ...new Set(products.map(product => product.category))];
 
-    return matchesCategory && matchesSearch;
-  });
-
-  if (activeSort === "price-low") {
-    visible.sort((a, b) => a.price - b.price);
-  } else if (activeSort === "price-high") {
-    visible.sort((a, b) => b.price - a.price);
-  } else if (activeSort === "name") {
-    visible.sort((a, b) => a.name.localeCompare(b.name));
+  if (filterContainer) {
+    filterContainer.innerHTML = categories.map(category => `
+      <button type="button" class="${category === "All" ? "active" : ""}" data-category="${escapeHTML(category)}">
+        ${escapeHTML(category)}
+      </button>
+    `).join("");
   }
 
-  const count = $("#productCount");
-  if (count) count.textContent = `${visible.length} PRODUCTS`;
+  function drawProducts() {
+    let visible = products.filter(product => {
+      const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+      const matchesSearch = `${product.name} ${product.category} ${product.description}`
+        .toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
 
-  grid.innerHTML = visible.length
-    ? visible.map(productCard).join("")
-    : `<div class="no-products">No products found. Try another search.</div>`;
+    if (sortMode === "price-low") visible.sort((a, b) => a.price - b.price);
+    if (sortMode === "price-high") visible.sort((a, b) => b.price - a.price);
+    if (sortMode === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
 
-  $$(".filter").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.filter === activeFilter
+    grid.innerHTML = visible.length
+      ? visible.map(productCard).join("")
+      : `<p class="empty-results">No products found. Try another search.</p>`;
+  }
+
+  filterContainer?.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+
+    activeCategory = button.dataset.category;
+    $$("button[data-category]", filterContainer).forEach(item =>
+      item.classList.toggle("active", item === button)
     );
+    drawProducts();
   });
-}
 
-function setupShop() {
-  const search = $("#shopSearch");
-  const sort = $("#shopSort");
-  const filters = $("#filters");
+  searchInput?.addEventListener("input", event => {
+    searchTerm = event.target.value.trim();
+    drawProducts();
+  });
+
+  sortSelect?.addEventListener("change", event => {
+    sortMode = event.target.value;
+    drawProducts();
+  });
 
   const params = new URLSearchParams(window.location.search);
-  const category = params.get("category");
-  const searchParam = params.get("search");
-
-  if (category && ["T-Shirts", "Shirts", "Hoodies"].includes(category)) {
-    activeFilter = category;
+  const requestedCategory = params.get("category");
+  if (requestedCategory && categories.includes(requestedCategory)) {
+    activeCategory = requestedCategory;
+    $$("button[data-category]", filterContainer || document).forEach(button =>
+      button.classList.toggle("active", button.dataset.category === activeCategory)
+    );
   }
 
-  if (searchParam) {
-    activeSearch = searchParam;
-    if (search) search.value = searchParam;
-  }
-
-  if (search) {
-    search.addEventListener("input", () => {
-      activeSearch = search.value.trim();
-      renderShopProducts();
-    });
-  }
-
-  if (sort) {
-    sort.addEventListener("change", () => {
-      activeSort = sort.value;
-      renderShopProducts();
-    });
-  }
-
-  if (filters) {
-    filters.addEventListener("click", event => {
-      const button = event.target.closest("[data-filter]");
-      if (!button) return;
-
-      activeFilter = button.dataset.filter;
-      renderShopProducts();
-    });
-  }
-
-  renderShopProducts();
+  drawProducts();
 }
 
-/* ==========================================
-   PRODUCT DETAIL PAGE
-========================================== */
+/* PRODUCT DETAIL PAGE */
 
 function renderProductDetail() {
   const container = $("#productDetail");
@@ -312,289 +464,44 @@ function renderProductDetail() {
 
   if (!product) {
     container.innerHTML = `
-      <div class="empty-cart">
-        <h2>Product not found.</h2>
-        <p>This product may no longer be available.</p>
-        <a class="button button-dark" href="./shop.html">BACK TO SHOP ↗</a>
+      <div class="empty-results">
+        <h2>Product not found</h2>
+        <a class="button button-dark" href="./shop.html">RETURN TO SHOP</a>
       </div>
     `;
     return;
   }
 
-  document.title = `${product.name} | VAYLORA`;
-
   container.innerHTML = `
-    <div class="detail-image">
+    <div class="product-detail-image">
       <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">
     </div>
-    <div class="detail-info">
-      <p class="breadcrumb"><a href="./shop.html">SHOP</a> / ${escapeHTML(product.category.toUpperCase())}</p>
-      <p class="eyebrow">${escapeHTML(product.tag)}</p>
+    <div class="product-detail-info">
+      <p class="eyebrow">${escapeHTML(product.category)}</p>
       <h1>${escapeHTML(product.name)}</h1>
-      <div class="detail-price">${money(product.price)}</div>
-      <p class="detail-description">${escapeHTML(product.description)}</p>
+      <p class="product-price">${money(product.price)}</p>
+      <p>${escapeHTML(product.description)}</p>
 
-      <p class="option-label">SELECT COLOUR</p>
-      <div class="option-list" id="colourOptions">
-        ${product.colours.map((colour, index) => `
-          <button type="button"
-            class="option-button ${index === 0 ? "selected" : ""}"
-            data-colour="${escapeHTML(colour)}">${escapeHTML(colour)}</button>
-        `).join("")}
-      </div>
+      <label for="detailSize">SELECT SIZE</label>
+      <select id="detailSize">
+        ${product.sizes.map(size => `<option value="${escapeHTML(size)}">${escapeHTML(size)}</option>`).join("")}
+      </select>
 
-      <p class="option-label">SELECT SIZE</p>
-      <div class="option-list" id="sizeOptions">
-        ${product.sizes.map(size => `
-          <button type="button" class="option-button" data-size="${size}">${size}</button>
-        `).join("")}
-      </div>
+      <label for="detailColour">SELECT COLOUR</label>
+      <select id="detailColour">
+        ${product.colours.map(colour => `<option value="${escapeHTML(colour)}">${escapeHTML(colour)}</option>`).join("")}
+      </select>
 
-      <p class="option-label">QUANTITY</p>
-      <div class="quantity-control">
-        <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
-        <strong id="productQty">1</strong>
-        <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
-      </div>
-
-      <button class="button button-dark detail-add" id="addProductToCart">ADD TO BAG ↗</button>
-      <p class="form-note">Delivery charges and availability will be confirmed separately.</p>
+      <button type="button" id="detailAddToCart">ADD TO BAG — ${money(product.price)}</button>
     </div>
   `;
 
-  let selectedSize = "";
-  let selectedColour = product.colours[0];
-  let quantity = 1;
-
-  $("#sizeOptions").addEventListener("click", event => {
-    const button = event.target.closest("[data-size]");
-    if (!button) return;
-
-    selectedSize = button.dataset.size;
-
-    $$("#sizeOptions .option-button").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
-  });
-
-  $("#colourOptions").addEventListener("click", event => {
-    const button = event.target.closest("[data-colour]");
-    if (!button) return;
-
-    selectedColour = button.dataset.colour;
-
-    $$("#colourOptions .option-button").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
-  });
-
-  $("#qtyMinus").addEventListener("click", () => {
-    quantity = Math.max(1, quantity - 1);
-    $("#productQty").textContent = quantity;
-  });
-
-  $("#qtyPlus").addEventListener("click", () => {
-    quantity = Math.min(10, quantity + 1);
-    $("#productQty").textContent = quantity;
-  });
-
-  $("#addProductToCart").addEventListener("click", () => {
-    if (!selectedSize) {
-      showToast("Please select a size first.");
-      return;
-    }
-
-    addToCart(product.id, selectedSize, selectedColour, quantity);
-    showToast("Added to your shopping bag.");
+  $("#detailAddToCart")?.addEventListener("click", () => {
+    addToCart(product.id, $("#detailSize").value, $("#detailColour").value);
   });
 }
 
-/* ==========================================
-   CART OPERATIONS
-========================================== */
-
-function addToCart(id, size, colour, quantity = 1) {
-  const cart = getCart();
-
-  const existing = cart.find(item =>
-    item.id === id &&
-    item.size === size &&
-    item.colour === colour
-  );
-
-  if (existing) {
-    existing.quantity = Math.min(20, existing.quantity + quantity);
-  } else {
-    cart.push({
-      id,
-      size,
-      colour,
-      quantity
-    });
-  }
-
-  saveCart(cart);
-}
-
-function updateCartCount() {
-  const count = getCart().reduce((total, item) => {
-    return total + Number(item.quantity || 0);
-  }, 0);
-
-  $$("#cartCount").forEach(element => {
-    element.textContent = count;
-  });
-}
-
-function changeCartQuantity(index, change) {
-  const cart = getCart();
-  if (!cart[index]) return;
-
-  cart[index].quantity += change;
-
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
-  }
-
-  saveCart(cart);
-  renderCartPage();
-}
-
-function removeCartItem(index) {
-  const cart = getCart();
-  cart.splice(index, 1);
-  saveCart(cart);
-  renderCartPage();
-}
-
-function getCartDetails() {
-  return getCart().map(item => {
-    const product = findProduct(item.id);
-    if (!product) return null;
-
-    return {
-      ...item,
-      product,
-      lineTotal: product.price * item.quantity
-    };
-  }).filter(Boolean);
-}
-
-/* ==========================================
-   CART PAGE
-========================================== */
-
-function renderCartPage() {
-  const container = $("#cartPageContent");
-  if (!container) return;
-
-  const items = getCartDetails();
-
-  if (!items.length) {
-    container.innerHTML = `
-      <div class="empty-cart">
-        <p class="eyebrow">NOTHING HERE JUST YET</p>
-        <h2>Your bag is waiting.</h2>
-        <p>Discover pieces made for your everyday.</p>
-        <a href="./shop.html" class="button button-dark">EXPLORE THE SHOP ↗</a>
-      </div>
-    `;
-    return;
-  }
-
-  const subtotal = items.reduce((total, item) => total + item.lineTotal, 0);
-
-  container.innerHTML = `
-    <div class="cart-layout">
-      <div class="cart-list">
-        ${items.map((item, index) => `
-          <article class="cart-row">
-            <a href="./product.html?id=${encodeURIComponent(item.id)}">
-              <img src="${escapeHTML(item.product.image)}" alt="${escapeHTML(item.product.name)}">
-            </a>
-            <div>
-              <h3>${escapeHTML(item.product.name)}</h3>
-              <p>Colour: ${escapeHTML(item.colour)} · Size: ${escapeHTML(item.size)}</p>
-              <p>${money(item.product.price)} each</p>
-              <div class="quantity-control">
-                <button type="button" data-minus="${index}" aria-label="Decrease quantity">−</button>
-                <strong>${item.quantity}</strong>
-                <button type="button" data-plus="${index}" aria-label="Increase quantity">+</button>
-              </div>
-              <button type="button" data-remove="${index}">REMOVE</button>
-            </div>
-            <strong>${money(item.lineTotal)}</strong>
-          </article>
-        `).join("")}
-      </div>
-      <aside class="cart-summary">
-        <p class="eyebrow">ORDER SUMMARY</p>
-        <h2>Your total.</h2>
-        <div class="summary-line"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>
-        <div class="summary-line"><span>Delivery</span><span>To be confirmed</span></div>
-        <div class="summary-line"><strong>Estimated product total</strong><strong>${money(subtotal)}</strong></div>
-        <p class="form-note">Delivery charges and final availability will be confirmed before payment.</p>
-        <button class="button button-dark" id="cartWhatsApp">CONTINUE VIA WHATSAPP ↗</button>
-      </aside>
-    </div>
-  `;
-
-  container.addEventListener("click", handleCartClick);
-  $("#cartWhatsApp").addEventListener("click", startWhatsAppOrder);
-}
-
-function handleCartClick(event) {
-  const minus = event.target.closest("[data-minus]");
-  const plus = event.target.closest("[data-plus]");
-  const remove = event.target.closest("[data-remove]");
-
-  if (minus) changeCartQuantity(Number(minus.dataset.minus), -1);
-  if (plus) changeCartQuantity(Number(plus.dataset.plus), 1);
-  if (remove) removeCartItem(Number(remove.dataset.remove));
-}
-
-/* ==========================================
-   WHATSAPP ORDER ENQUIRY
-========================================== */
-
-function startWhatsAppOrder() {
-  if (!/^[0-9]{10,15}$/.test(VAYLORA.whatsapp) ||
-      VAYLORA.whatsapp === "919999999999") {
-    showToast("Please configure the business WhatsApp number first.");
-    return;
-  }
-
-  const items = getCartDetails();
-
-  if (!items.length) {
-    showToast("Your shopping bag is empty.");
-    return;
-  }
-
-  const subtotal = items.reduce((total, item) => total + item.lineTotal, 0);
-
-  const lines = items.map((item, index) =>
-    `${index + 1}. ${item.product.name}\n   Size: ${item.size} | Colour: ${item.colour} | Qty: ${item.quantity}\n   Amount: ${money(item.lineTotal)}`
-  );
-
-  const message = [
-    "Hello VAYLORA, I would like to enquire about placing this order.",
-    "",
-    ...lines,
-    "",
-    `Product subtotal: ${money(subtotal)}`,
-    "Please confirm stock availability, delivery charges and the final order amount.",
-    "",
-    "I will share my name, phone number and delivery address after your confirmation."
-  ].join("\n");
-
-  const url = `https://wa.me/${VAYLORA.whatsapp}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-/* ==========================================
-   CONTACT FORM
-========================================== */
+/* CONTACT FORM */
 
 function setupContactForm() {
   const form = $("#contactForm");
@@ -603,79 +510,42 @@ function setupContactForm() {
   form.addEventListener("submit", event => {
     event.preventDefault();
 
-    if (!/^[0-9]{10,15}$/.test(VAYLORA.whatsapp) ||
-        VAYLORA.whatsapp === "919999999999") {
-      showToast("Please configure the business WhatsApp number first.");
+    const data = new FormData(form);
+    const name = data.get("name") || "";
+    const email = data.get("email") || "";
+    const message = data.get("message") || "";
+
+    const number = VAYLORA.whatsapp.replace(/\D/g, "");
+    if (!number || number === "919999999999") {
+      showToast("Please configure your WhatsApp number first.");
       return;
     }
 
-    const data = new FormData(form);
-
-    const message = [
-      "Hello VAYLORA, I have an enquiry.",
-      "",
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Topic: ${data.get("topic")}`,
-      `Message: ${data.get("message")}`
-    ].join("\n");
-
-    window.open(
-      `https://wa.me/${VAYLORA.whatsapp}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const text = `Hello VAYLORA!\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   });
 }
 
-/* ==========================================
-   CONTACT PAGE WHATSAPP LINK
-========================================== */
-
-function setupContactLink() {
-  const link = $("#contactWhatsApp");
-  if (!link) return;
-
-  if (/^[0-9]{10,15}$/.test(VAYLORA.whatsapp) &&
-      VAYLORA.whatsapp !== "919999999999") {
-    link.href = `https://wa.me/${VAYLORA.whatsapp}`;
-  } else {
-    link.href = "./contact.html";
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      showToast("Business WhatsApp number is not configured yet.");
-    });
-  }
-}
-
-/* ==========================================
-   MOBILE NAVIGATION
-========================================== */
+/* NAVIGATION */
 
 function setupNavigation() {
   const toggle = $("#menuToggle");
-  const nav = $("#navigation");
+  const nav = $("#mainNav");
 
-  if (!toggle || !nav) return;
-
-  toggle.addEventListener("click", () => {
+  toggle?.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.textContent = isOpen ? "×" : "☰";
   });
 
-  nav.addEventListener("click", event => {
+  nav?.addEventListener("click", event => {
     if (event.target.closest("a")) {
       nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.textContent = "☰";
+      toggle?.setAttribute("aria-expanded", "false");
     }
   });
 }
 
-/* ==========================================
-   REAL SCROLL REVEAL ANIMATION
-========================================== */
+/* SCROLL REVEAL */
 
 function setupRevealAnimations() {
   const elements = $$(".reveal");
@@ -685,32 +555,159 @@ function setupRevealAnimations() {
     return;
   }
 
-  const observer = new IntersectionObserver((entries, currentObserver) => {
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        currentObserver.unobserve(entry.target);
+        observer.unobserve(entry.target);
       }
     });
-  }, {
-    threshold: 0.12,
-    rootMargin: "0px 0px -35px 0px"
-  });
+  }, { threshold: 0.12 });
 
   elements.forEach(element => observer.observe(element));
 }
 
-/* ==========================================
-   FOOTER YEAR AND GLOBAL INITIALISATION
-========================================== */
+/* THREE.JS HERO VISUAL */
 
-function setupYear() {
-  const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
+function setupHero3D() {
+  const canvas = $("#hero3D");
+  if (!canvas || !window.THREE) return;
+
+  const THREE = window.THREE;
+  let renderer;
+
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true
+    });
+  } catch {
+    return;
+  }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.z = 7;
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const geometry = new THREE.TorusKnotGeometry(1.25, 0.035, 180, 12, 2, 5);
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xc6ad82,
+    metalness: 0.82,
+    roughness: 0.24,
+    transparent: true,
+    opacity: 0.85
+  });
+
+  const object = new THREE.Mesh(geometry, material);
+  group.add(object);
+
+  const ringGeometry = new THREE.TorusGeometry(1.85, 0.008, 8, 150);
+  const ringMaterial = new THREE.MeshBasicMaterial({
+    color: 0xe2cfad,
+    transparent: true,
+    opacity: 0.5
+  });
+  const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+  ring.rotation.x = 1.1;
+  group.add(ring);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+
+  const light = new THREE.PointLight(0xe8c99a, 3, 20);
+  light.position.set(3, 3, 5);
+  scene.add(light);
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function resize() {
+    const width = canvas.clientWidth || 500;
+    const height = canvas.clientHeight || 500;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  let frame = 0;
+  function animate() {
+    if (!document.hidden) {
+      if (!reducedMotion) {
+        group.rotation.y += 0.003;
+        group.rotation.x = Math.sin(frame * 0.006) * 0.12;
+        ring.rotation.z += 0.0015;
+        frame++;
+      }
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  }
+
+  animate();
 }
 
+/* FOOTER / SOCIAL */
+
+function setupFooter() {
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const instagram = $("#instagramLink");
+  if (instagram && VAYLORA.instagram !== "#") {
+    instagram.href = VAYLORA.instagram;
+  }
+}
+
+/* GLOBAL EVENTS */
+
+function setupGlobalEvents() {
+  document.addEventListener("click", event => {
+    const addButton = event.target.closest("[data-add-product]");
+    if (addButton) {
+      openSizeSelector(addButton.dataset.addProduct);
+    }
+
+    const closeButton = event.target.closest("[data-close-size]");
+    if (closeButton) closeSizeSelector();
+
+    const sizeButton = event.target.closest("[data-size]");
+    const overlay = $("#sizeOverlay");
+
+    if (sizeButton && overlay?.classList.contains("open")) {
+      $$(".size-options button", overlay).forEach(button =>
+        button.classList.toggle("selected", button === sizeButton)
+      );
+    }
+
+    if (event.target === overlay) closeSizeSelector();
+
+    const confirmSize = event.target.closest("[data-confirm-size]");
+    if (confirmSize && overlay) {
+      const selected = $(".size-options button.selected", overlay);
+      const productId = overlay.dataset.productId;
+      if (selected && productId) {
+        addToCart(productId, selected.dataset.size);
+        closeSizeSelector();
+      }
+    }
+  });
+
+  $("#cartItems")?.addEventListener("click", handleCartClick);
+
+  $("#whatsappCheckout")?.addEventListener("click", createWhatsAppOrder);
+  $("#checkoutButton")?.addEventListener("click", createWhatsAppOrder);
+}
+
+/* INITIALISE */
+
 function initialiseWebsite() {
-  setupYear();
+  setupFooter();
   updateCartCount();
   setupNavigation();
   setupRevealAnimations();
@@ -719,7 +716,8 @@ function initialiseWebsite() {
   renderProductDetail();
   renderCartPage();
   setupContactForm();
-  setupContactLink();
+  setupGlobalEvents();
+  setupHero3D();
 }
 
 if (document.readyState === "loading") {
