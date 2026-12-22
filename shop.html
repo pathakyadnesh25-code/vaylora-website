@@ -2,25 +2,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717"><title>Shop | VAYLORA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Explore the VAYLORA collection. Discover premium everyday T-shirts, shirts and hoodies.">
+  <title>Shop the Collection | VAYLORA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
+
 <body>
-  <div class="announcement"><div class="announcement-track"><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span></div></div>
-  <header class="header" id="top"><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><a class="logo" href="./index.html">VAYLORA<span class="logo-dot">.</span><small>WEAR YOUR WORLD.</small><span class="founder-signature"><b>CEO &amp; FOUNDER</b><b>YADNESH R. PATHAK</b></span></a><nav class="navigation" id="navigation"><a href="./index.html">Home</a><a class="active" href="./shop.html">Shop</a><a href="./about.html">Our Story</a><a href="./size-guide.html">Size Guide</a><a href="./contact.html">Contact</a></nav><div class="header-actions"><a class="header-link" href="./about.html">OUR STORY</a><a class="bag-button" href="./cart.html">BAG <span id="cartCount">0</span></a></div></header>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement">
+    <div class="announcement-track">
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="top">
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+      ☰
+    </button>
+
+    <a class="logo" href="./index.html">
+      VAYLORA<span class="logo-dot">.</span>
+      <small>WEAR YOUR WORLD.</small>
+      <span class="founder-signature">
+        <b>CEO &amp; FOUNDER</b>
+        <b>YADNESH R. PATHAK</b>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="./index.html">Home</a>
+      <a class="active" href="./shop.html">Shop</a>
+      <a href="./about.html">Our Story</a>
+      <a href="./size-guide.html">Size Guide</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-link" href="./about.html">OUR STORY</a>
+      <a class="bag-button" href="./cart.html">
+        BAG <span id="cartCount">0</span>
+      </a>
+    </div>
+
+  </header>
+
   <main>
-    <section class="page-hero shop-page-hero"><div class="page-hero-shade"></div><div class="page-hero-content reveal"><p class="eyebrow light">THE VAYLORA COLLECTION</p><h1>Find your<br><em>everyday.</em></h1><p>Considered essentials. Personal expression.</p></div></section>
-    <section class="section-padding">
-      <div class="section-heading reveal"><div><p class="eyebrow">DISCOVER YOUR STYLE</p><h2>Shop <em>all pieces.</em></h2></div><p class="section-note">A considered selection for every day.</p></div>
-      <div class="shop-controls"><input class="field" id="shopSearch" type="search" placeholder="Search products..." aria-label="Search products"><select class="field" id="shopSort" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></div>
-      <div class="filters" id="filters"><button class="filter active" data-filter="All">ALL</button><button class="filter" data-filter="T-Shirts">T-SHIRTS</button><button class="filter" data-filter="Shirts">SHIRTS</button><button class="filter" data-filter="Hoodies">HOODIES</button></div>
-      <p class="product-count" id="productCount">PRODUCTS</p>
-      <div class="product-grid" id="productGrid"></div>
+
+    <!-- SHOP HERO -->
+    <section class="page-hero shop-page-hero">
+      <div class="page-hero-shade"></div>
+
+      <div class="page-hero-content reveal">
+        <p class="eyebrow light">THE VAYLORA COLLECTION</p>
+
+        <h1>
+          Find your<br>
+          <em>everyday.</em>
+        </h1>
+
+        <p>
+          Considered essentials. Personal expression.
+        </p>
+
+        <a href="#collection" class="btn btn-primary">
+          EXPLORE COLLECTION
+        </a>
+      </div>
     </section>
+
+    <!-- COLLECTION -->
+    <section class="section-padding" id="collection">
+
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">DISCOVER YOUR STYLE</p>
+          <h2>Shop <em>all pieces.</em></h2>
+        </div>
+
+        <p class="section-note">
+          A considered selection for every day.
+        </p>
+      </div>
+
+      <!-- SEARCH AND SORT -->
+      <div class="shop-controls reveal">
+
+        <input
+          class="field"
+          id="shopSearch"
+          type="search"
+          placeholder="Search your style..."
+          aria-label="Search products"
+        >
+
+        <select class="field" id="shopSort" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="filters reveal" id="filters">
+
+        <button class="filter active" data-filter="All">
+          ALL
+        </button>
+
+        <button class="filter" data-filter="T-Shirts">
+          T-SHIRTS
+        </button>
+
+        <button class="filter" data-filter="Shirts">
+          SHIRTS
+        </button>
+
+        <button class="filter" data-filter="Hoodies">
+          HOODIES
+        </button>
+
+      </div>
+
+      <!-- PRODUCT COUNT -->
+      <div class="collection-meta">
+        <p class="product-count" id="productCount">
+          EXPLORE THE COLLECTION
+        </p>
+
+        <span class="collection-label">
+          VAYLORA ESSENTIALS
+        </span>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="product-grid" id="productGrid">
+        <div class="loading-state">
+          Discovering the collection...
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BRAND MESSAGE -->
+    <section class="brand-message section-padding">
+      <div class="brand-message-content reveal">
+        <p class="eyebrow">THE VAYLORA PHILOSOPHY</p>
+
+        <h2>
+          Style is personal.<br>
+          <em>Make it yours.</em>
+        </h2>
+
+        <p>
+          We believe everyday clothing should feel effortless,
+          look timeless and express who you are.
+        </p>
+
+        <a href="./about.html" class="text-link">
+          DISCOVER OUR STORY →
+        </a>
+      </div>
+    </section>
+
   </main>
-  <footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="logo footer-logo" href="./index.html">VAYLORA<span class="logo-dot">.</span></a><p>WEAR YOUR WORLD.</p><span>Contemporary style for your everyday.</span></div><div class="footer-column"><h4>EXPLORE</h4><a href="./index.html">Home</a><a href="./about.html">Our Story</a><a href="./size-guide.html">Size Guide</a></div><div class="footer-column"><h4>HELP</h4><a href="./contact.html">Contact</a><a href="./cart.html">Shopping bag</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="./index.html">
+          VAYLORA<span class="logo-dot">.</span>
+        </a>
+
+        <p>WEAR YOUR WORLD.</p>
+
+        <span>
+          Contemporary style for your everyday.
+        </span>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./about.html">Our Story</a>
+        <a href="./size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>HELP</h4>
+        <a href="./contact.html">Contact</a>
+        <a href="./cart.html">Shopping Bag</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>VAYLORA</h4>
+        <span>Wear your world.</span>
+        <span>Designed for everyday expression.</span>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.
+      </span>
+
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+
+  </footer>
+
 </body>
 </html>
