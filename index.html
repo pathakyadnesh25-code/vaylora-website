@@ -3,83 +3,247 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717">
-  <meta name="description" content="VAYLORA — contemporary fashion, elevated essentials and timeless style. Wear your world.">
-  <title>VAYLORA — Wear Your World</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="VAYLORA — Contemporary essentials, designed for everyday expression. Discover refined everyday fashion.">
+  <title>VAYLORA | Style That Speaks</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
+
 <body>
-  <div class="announcement"><div class="announcement-track"><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span></div></div>
-  <header class="header" id="top">
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-    <a class="logo" href="./index.html">VAYLORA<span class="logo-dot">.</span><small>WEAR YOUR WORLD.</small><span class="founder-signature"><b>CEO &amp; FOUNDER</b><b>YADNESH R. PATHAK</b></span></a>
-    <nav class="navigation" id="navigation">
-      <a class="active" href="./index.html">Home</a><a href="./shop.html">Shop</a><a href="./about.html">Our Story</a><a href="./size-guide.html">Size Guide</a><a href="./contact.html">Contact</a>
+  <div class="announcement-bar">
+    <p>VAYLORA — EVERYDAY STYLE, REDEFINED</p>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="./index.html" aria-label="VAYLORA home">
+      VAYLORA<span class="brand-dot">.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="./index.html">Home</a>
+      <a href="./shop.html">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="header-actions"><a class="header-link" href="./shop.html">EXPLORE</a><a class="bag-button" href="./cart.html">BAG <span id="cartCount">0</span></a></div>
+
+    <div class="header-actions">
+      <a class="founder-signature" href="#story">
+        <span>CEO & FOUNDER</span>
+        <strong>YADNESH R. PATHAK</strong>
+      </a>
+      <a class="bag-link" href="./cart.html">
+        BAG <span id="cartCount">0</span>
+      </a>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-image"></div><div class="hero-shade"></div>
-      <div class="hero-content reveal">
-        <p class="eyebrow light">THE ART OF EVERYDAY STYLE</p>
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-image"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-grain"></div>
+      <canvas id="hero3D" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow">THE VAYLORA COLLECTION</p>
         <h1>Style that<br><em>speaks</em> for you.</h1>
-        <p class="hero-description">Thoughtfully chosen essentials. A timeless attitude. A style that is entirely your own.</p>
-        <a href="./shop.html" class="button button-light">EXPLORE COLLECTION <span>↗</span></a>
+        <p class="hero-description">
+          Thoughtfully selected everyday essentials.
+          Made to express your individuality.
+        </p>
+        <div class="hero-buttons">
+          <a class="button button-light" href="./shop.html">EXPLORE COLLECTION <span>↗</span></a>
+          <a class="text-link light-link" href="#story">DISCOVER VAYLORA</a>
+        </div>
       </div>
-      <div class="hero-bottom"><span>01 — CONTEMPORARY ESSENTIALS</span><span>MADE FOR YOUR EVERYDAY</span></div>
-      <div class="hero-side-label">VAYLORA / EST. 2026</div>
-      <div class="hero-scroll">SCROLL TO DISCOVER ↓</div>
+
+      <div class="hero-bottom">
+        <span>DESIGNED FOR EVERYDAY LIFE</span>
+        <span>EST. VAYLORA</span>
+      </div>
+
+      <div class="hero-side-label">BE YOUR OWN STATEMENT — 01 / 04</div>
+      <a class="scroll-indicator" href="#intro"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="intro section-padding reveal">
-      <p class="eyebrow">LESS, BUT BETTER</p>
-      <h2>Not just what you wear.<br><em>It's how you show up.</em></h2>
-      <p class="intro-copy">VAYLORA brings together modern silhouettes, versatile essentials and effortless styling — made to move with your world.</p>
+    <!-- INTRO -->
+    <section class="intro-section section-padding" id="intro">
+      <div class="section-kicker reveal">A DIFFERENT KIND OF EVERYDAY</div>
+      <div class="intro-grid">
+        <h2 class="reveal">Less noise.<br><em>More identity.</em></h2>
+        <div class="intro-copy reveal">
+          <p>
+            We believe style should feel effortless. VAYLORA brings together
+            contemporary design, versatile essentials and a confident approach
+            to everyday dressing.
+          </p>
+          <a href="./shop.html" class="underlined-link">EXPLORE THE COLLECTION <span>↗</span></a>
+        </div>
+      </div>
     </section>
 
-    <section class="section-padding" id="collections">
-      <div class="section-heading reveal"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Explore the <em>collections.</em></h2></div><a class="text-link" href="./shop.html">VIEW ALL PRODUCTS ↗</a></div>
+    <!-- COLLECTIONS -->
+    <section class="collections-section section-padding" id="collections">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">FIND YOUR EXPRESSION</p>
+          <h2>Explore <em>collections.</em></h2>
+        </div>
+        <a href="./shop.html" class="underlined-link">VIEW ALL <span>↗</span></a>
+      </div>
+
       <div class="collection-grid">
-        <a href="./shop.html?category=T-Shirts" class="collection-card collection-large"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85" alt="Everyday T-shirt"><div class="collection-overlay"><span>01 / EVERYDAY ESSENTIALS</span><h3>The T-shirt edit</h3><b>EXPLORE ↗</b></div></a>
-        <a href="./shop.html?category=Shirts" class="collection-card"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85" alt="Modern shirts"><div class="collection-overlay"><span>02 / REFINED STYLE</span><h3>Modern shirts</h3><b>EXPLORE ↗</b></div></a>
-        <a href="./shop.html?category=Hoodies" class="collection-card"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" alt="Relaxed hoodies"><div class="collection-overlay"><span>03 / OFF-DUTY COMFORT</span><h3>Relaxed layers</h3><b>EXPLORE ↗</b></div></a>
+        <a class="collection-card collection-large reveal" href="./shop.html?category=T-Shirts">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85" alt="Minimal everyday T-shirt collection" loading="lazy">
+          <span class="collection-number">01 / COLLECTION</span>
+          <div class="collection-info">
+            <div><h3>Everyday Tees</h3><p>THE ESSENTIAL EDIT</p></div>
+            <span class="collection-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="collection-card reveal" href="./shop.html?category=Shirts">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1000&q=85" alt="Contemporary shirt collection" loading="lazy">
+          <span class="collection-number">02 / COLLECTION</span>
+          <div class="collection-info">
+            <div><h3>Modern Shirts</h3><p>REFINED EVERYDAY</p></div>
+            <span class="collection-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="collection-card reveal" href="./shop.html?category=Hoodies">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" alt="Comfort hoodie collection" loading="lazy">
+          <span class="collection-number">03 / COLLECTION</span>
+          <div class="collection-info">
+            <div><h3>Comfort Wear</h3><p>COMFORT MEETS STYLE</p></div>
+            <span class="collection-arrow">↗</span>
+          </div>
+        </a>
       </div>
     </section>
 
-    <section class="section-padding">
-      <div class="section-heading reveal"><div><p class="eyebrow">THE VAYLORA SELECTION</p><h2>Pieces worth <em>keeping.</em></h2></div><a class="text-link" href="./shop.html">SHOP EVERYTHING ↗</a></div>
-      <div class="product-grid" id="homeProducts"></div>
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-section section-padding">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">SELECTED FOR YOU</p>
+          <h2>The <em>essentials.</em></h2>
+        </div>
+        <a href="./shop.html" class="underlined-link">SHOP ALL PRODUCTS <span>↗</span></a>
+      </div>
+      <div class="product-grid" id="homeProducts">
+        <div class="loading-products">Discovering the collection...</div>
+      </div>
     </section>
 
-    <section class="editorial">
-      <div class="editorial-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=85" alt="Fashion editorial"></div>
-      <div class="editorial-content reveal"><p class="eyebrow">THE VAYLORA POINT OF VIEW</p><h2>Confidence is<br><em>always in style.</em></h2><p>Fashion changes. Personal style stays. Discover pieces that make getting dressed feel effortless.</p><a href="./about.html" class="button button-dark">OUR STORY <span>↗</span></a></div>
+    <!-- EDITORIAL / STORY -->
+    <section class="editorial-section" id="story">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85" alt="VAYLORA contemporary fashion editorial" loading="lazy">
+      </div>
+      <div class="editorial-content">
+        <p class="eyebrow">THE VAYLORA POINT OF VIEW</p>
+        <h2>Wear what<br>feels <em>like you.</em></h2>
+        <p>
+          Fashion is more than what you wear. It is how you carry yourself,
+          how you express yourself and how you choose to show up every day.
+        </p>
+        <a class="button button-dark" href="./shop.html">FIND YOUR STYLE <span>↗</span></a>
+      </div>
     </section>
 
-    <section class="values section-padding">
-      <article class="value-item reveal"><span>01</span><h3>Considered style</h3><p>Versatile pieces designed to work with your everyday wardrobe.</p></article>
-      <article class="value-item reveal"><span>02</span><h3>Everyday comfort</h3><p>Comfort and style belong together. Choose what feels right.</p></article>
-      <article class="value-item reveal"><span>03</span><h3>Your expression</h3><p>Wear what you love. Make every outfit your own.</p></article>
+    <!-- BRAND VALUES -->
+    <section class="values-section section-padding">
+      <div class="values-heading reveal">
+        <p class="eyebrow">THE VAYLORA STANDARD</p>
+        <h2>Made for your <em>everyday.</em></h2>
+      </div>
+
+      <div class="values-grid">
+        <article class="value-item reveal">
+          <span>01</span>
+          <h3>Effortless Style</h3>
+          <p>Versatile looks that fit naturally into your everyday life.</p>
+        </article>
+        <article class="value-item reveal">
+          <span>02</span>
+          <h3>Thoughtful Choices</h3>
+          <p>A considered approach to selecting everyday essentials.</p>
+        </article>
+        <article class="value-item reveal">
+          <span>03</span>
+          <h3>Your Identity</h3>
+          <p>Personal style is yours. Make every outfit your own.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="newsletter section-padding reveal"><p class="eyebrow light">STAY IN THE KNOW</p><h2>Good style. <em>Great updates.</em></h2><p>Follow our journey and discover what's new at VAYLORA.</p><a class="button button-light" href="./contact.html">CONNECT WITH US ↗</a></section>
+    <!-- CONTACT -->
+    <section class="contact-cta section-padding" id="contact">
+      <div class="contact-cta-inner reveal">
+        <p class="eyebrow">LET'S CONNECT</p>
+        <h2>Your style journey<br>starts <em>here.</em></h2>
+        <p>Questions about a product, size or order? We'd love to hear from you.</p>
+        <a href="./contact.html" class="button button-light">GET IN TOUCH <span>↗</span></a>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="footer-main">
-      <div class="footer-brand"><a class="logo footer-logo" href="./index.html">VAYLORA<span class="logo-dot">.</span></a><p>WEAR YOUR WORLD.</p><span>Contemporary style for your everyday.</span></div>
-      <div class="footer-column"><h4>EXPLORE</h4><a href="./index.html">Home</a><a href="./shop.html">Shop</a><a href="./about.html">Our Story</a><a href="./size-guide.html">Size Guide</a></div>
-      <div class="footer-column"><h4>HELP</h4><a href="./contact.html">Contact</a><a href="./cart.html">Shopping bag</a><a href="./contact.html">Order enquiries</a></div>
-      <div class="footer-column footer-message"><h4>THE VAYLORA EXPERIENCE</h4><p>Discover your style. Make it yours.</p></div>
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="./index.html">VAYLORA<span class="brand-dot">.</span></a>
+        <p>Style that speaks for you.</p>
+        <div class="footer-founder">
+          <span>FOUNDED BY</span>
+          <strong>YADNESH R. PATHAK</strong>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#story">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>HELP</h4>
+        <a href="./contact.html">Contact</a>
+        <a href="./size-guide.html">Size Guide</a>
+        <a href="./cart.html">Shopping Bag</a>
+      </div>
+
+      <div class="footer-column footer-social">
+        <h4>FOLLOW THE JOURNEY</h4>
+        <a href="#" id="instagramLink" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span><a href="#top">BACK TO TOP ↑</a></div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span>
+      <span>DESIGNED WITH INTENTION.</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
