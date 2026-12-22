@@ -2,19 +2,533 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Size Guide | VAYLORA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Find your perfect VAYLORA fit with our clothing size guide and measurement instructions.">
+  <title>Size Guide | VAYLORA — Find Your Fit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+
+  <style>
+    .size-guide-intro {
+      max-width: 760px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .size-guide-intro h2,
+    .measurement-section h2,
+    .measurement-help h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      margin: 12px 0 18px;
+    }
+
+    .size-guide-intro h2 em,
+    .measurement-section h2 em,
+    .measurement-help h2 em {
+      font-weight: 400;
+    }
+
+    .size-guide-intro p,
+    .measurement-section > p,
+    .measurement-help p {
+      color: #777;
+      line-height: 1.9;
+    }
+
+    .measurement-section {
+      margin-top: 65px;
+    }
+
+    .measurement-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin: 35px 0 18px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0 35px;
+      border: 1px solid rgba(130, 115, 90, .22);
+      border-radius: 4px;
+    }
+
+    .size-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      text-align: left;
+      background: #fff;
+    }
+
+    .size-table th {
+      background: #211e1a;
+      color: #fff;
+      padding: 18px 20px;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .size-table td {
+      padding: 17px 20px;
+      border-bottom: 1px solid #eee9e1;
+      color: #555;
+      font-size: .9rem;
+    }
+
+    .size-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .size-table tbody tr:hover {
+      background: #faf8f4;
+    }
+
+    .size-table td:first-child {
+      color: #24211d;
+      font-weight: 700;
+    }
+
+    .measurement-note {
+      padding: 18px 20px;
+      background: #f3f0e9;
+      border-left: 3px solid #a58b62;
+      color: #625d54;
+      font-size: .86rem;
+      line-height: 1.8;
+      margin: 25px 0;
+    }
+
+    .measurement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin: 35px 0 55px;
+    }
+
+    .measurement-card {
+      padding: 28px;
+      background: #f6f4ef;
+      border: 1px solid rgba(130, 115, 90, .12);
+    }
+
+    .measurement-card .number {
+      color: #a58b62;
+      font-size: .8rem;
+      letter-spacing: .15em;
+    }
+
+    .measurement-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 15px 0 10px;
+    }
+
+    .measurement-card p {
+      color: #777;
+      font-size: .88rem;
+      line-height: 1.8;
+    }
+
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 35px 0;
+    }
+
+    .fit-card {
+      padding: 28px;
+      border: 1px solid #e8e3da;
+    }
+
+    .fit-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
+
+    .fit-card p {
+      color: #777;
+      font-size: .88rem;
+      line-height: 1.8;
+    }
+
+    .measurement-help {
+      margin-top: 70px;
+      padding: 55px 35px;
+      background: #f3f0e9;
+      text-align: center;
+    }
+
+    .measurement-help .text-link {
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    @media(max-width: 700px) {
+      .measurement-grid,
+      .fit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .measurement-card,
+      .fit-card {
+        padding: 23px;
+      }
+
+      .measurement-help {
+        padding: 40px 22px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="announcement"><div class="announcement-track"><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span></div></div>
-  <header class="header" id="top"><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><a class="logo" href="./index.html">VAYLORA<span class="logo-dot">.</span><small>WEAR YOUR WORLD.</small><span class="founder-signature"><b>CEO &amp; FOUNDER</b><b>YADNESH R. PATHAK</b></span></a><nav class="navigation" id="navigation"><a href="./index.html">Home</a><a href="./shop.html">Shop</a><a href="./about.html">Our Story</a><a class="active" href="./size-guide.html">Size Guide</a><a href="./contact.html">Contact</a></nav><div class="header-actions"><a class="header-link" href="./shop.html">SHOP NOW</a><a class="bag-button" href="./cart.html">BAG <span id="cartCount">0</span></a></div></header>
-  <main><section class="page-hero size-hero"><div class="page-hero-shade"></div><div class="page-hero-content reveal"><p class="eyebrow light">FIND YOUR FIT</p><h1>Made to fit<br><em>your world.</em></h1><p>Use this guide as a starting point.</p></div></section>
-    <section class="section-padding size-content"><p class="eyebrow">APPAREL MEASUREMENTS</p><h2>Size <em>guide.</em></h2><p class="section-note">Measurements below are illustrative starting ranges only. Confirm the actual measurements of each garment before publishing or accepting orders.</p>
-      <h3>T-shirts &amp; casual tops</h3><div class="table-wrap"><table class="size-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th><th>Shoulder (in)</th></tr></thead><tbody><tr><td>XS</td><td>34–36</td><td>25–26</td><td>15–16</td></tr><tr><td>S</td><td>36–38</td><td>26–27</td><td>16–17</td></tr><tr><td>M</td><td>38–40</td><td>27–28</td><td>17–18</td></tr><tr><td>L</td><td>40–42</td><td>28–29</td><td>18–19</td></tr><tr><td>XL</td><td>42–44</td><td>29–30</td><td>19–20</td></tr><tr><td>XXL</td><td>44–46</td><td>30–31</td><td>20–21</td></tr></tbody></table></div>
-      <div class="size-help"><h3>Between sizes?</h3><p>For a closer fit, consider the smaller size. For a more relaxed fit, consider the larger size. Fabric, cut and fit can vary between products.</p><a class="text-link" href="./contact.html">NEED HELP? CONTACT US ↗</a></div>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement">
+    <div class="announcement-track">
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="top">
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+      ☰
+    </button>
+
+    <a class="logo" href="./index.html">
+      VAYLORA<span class="logo-dot">.</span>
+      <small>WEAR YOUR WORLD.</small>
+      <span class="founder-signature">
+        <b>CEO &amp; FOUNDER</b>
+        <b>YADNESH R. PATHAK</b>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="./index.html">Home</a>
+      <a href="./shop.html">Shop</a>
+      <a href="./about.html">Our Story</a>
+      <a class="active" href="./size-guide.html">Size Guide</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-link" href="./shop.html">SHOP NOW</a>
+      <a class="bag-button" href="./cart.html">
+        BAG <span id="cartCount">0</span>
+      </a>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="page-hero size-hero">
+      <div class="page-hero-shade"></div>
+
+      <div class="page-hero-content reveal">
+        <p class="eyebrow light">FIND YOUR FIT</p>
+
+        <h1>
+          Made to fit<br>
+          <em>your world.</em>
+        </h1>
+
+        <p>Comfort begins with the right fit.</p>
+
+        <a href="#size-charts" class="btn btn-primary">
+          FIND YOUR SIZE
+        </a>
+      </div>
     </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section-padding size-content">
+
+      <div class="size-guide-intro reveal">
+        <p class="eyebrow">VAYLORA FIT GUIDE</p>
+
+        <h2>
+          Your fit.<br>
+          <em>Your confidence.</em>
+        </h2>
+
+        <p>
+          Finding the right size makes all the difference.
+          Use this guide to understand clothing measurements
+          and choose a fit that feels comfortable and natural.
+        </p>
+      </div>
+
+      <!-- HOW TO MEASURE -->
+      <section class="measurement-section">
+
+        <p class="eyebrow">STEP BY STEP</p>
+        <h2>How to <em>measure.</em></h2>
+
+        <p>
+          Use a flexible measuring tape. Keep it comfortably
+          positioned without pulling it too tight.
+        </p>
+
+        <div class="measurement-grid">
+
+          <article class="measurement-card reveal">
+            <span class="number">01 / CHEST</span>
+            <h3>Chest measurement</h3>
+            <p>
+              Wrap the measuring tape around the fullest part
+              of your chest, keeping it level across your back.
+            </p>
+          </article>
+
+          <article class="measurement-card reveal">
+            <span class="number">02 / SHOULDER</span>
+            <h3>Shoulder width</h3>
+            <p>
+              Measure across the back from one shoulder edge
+              to the other, following the natural shoulder line.
+            </p>
+          </article>
+
+          <article class="measurement-card reveal">
+            <span class="number">03 / LENGTH</span>
+            <h3>Garment length</h3>
+            <p>
+              Measure from the highest shoulder point near
+              the neckline down to the bottom hem.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- SIZE CHARTS -->
+      <section class="measurement-section" id="size-charts">
+
+        <p class="eyebrow">APPAREL MEASUREMENTS</p>
+        <h2>Size <em>charts.</em></h2>
+
+        <p>
+          The following are indicative starting ranges for
+          reference. They are not verified VAYLORA garment
+          specifications.
+        </p>
+
+        <!-- T-SHIRTS -->
+        <h3>T-shirts &amp; casual tops</h3>
+
+        <div class="table-wrap">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>SIZE</th>
+                <th>CHEST (IN)</th>
+                <th>LENGTH (IN)</th>
+                <th>SHOULDER (IN)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>XS</td><td>34–36</td><td>25–26</td><td>15–16</td></tr>
+              <tr><td>S</td><td>36–38</td><td>26–27</td><td>16–17</td></tr>
+              <tr><td>M</td><td>38–40</td><td>27–28</td><td>17–18</td></tr>
+              <tr><td>L</td><td>40–42</td><td>28–29</td><td>18–19</td></tr>
+              <tr><td>XL</td><td>42–44</td><td>29–30</td><td>19–20</td></tr>
+              <tr><td>XXL</td><td>44–46</td><td>30–31</td><td>20–21</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SHIRTS -->
+        <h3>Casual shirts</h3>
+
+        <div class="table-wrap">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>SIZE</th>
+                <th>CHEST (IN)</th>
+                <th>LENGTH (IN)</th>
+                <th>SHOULDER (IN)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>XS</td><td>34–36</td><td>26–27</td><td>15–16</td></tr>
+              <tr><td>S</td><td>36–38</td><td>27–28</td><td>16–17</td></tr>
+              <tr><td>M</td><td>38–40</td><td>28–29</td><td>17–18</td></tr>
+              <tr><td>L</td><td>40–42</td><td>29–30</td><td>18–19</td></tr>
+              <tr><td>XL</td><td>42–44</td><td>30–31</td><td>19–20</td></tr>
+              <tr><td>XXL</td><td>44–46</td><td>31–32</td><td>20–21</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- HOODIES -->
+        <h3>Hoodies &amp; sweatshirts</h3>
+
+        <div class="table-wrap">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>SIZE</th>
+                <th>CHEST (IN)</th>
+                <th>LENGTH (IN)</th>
+                <th>SHOULDER (IN)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>XS</td><td>36–38</td><td>25–26</td><td>16–17</td></tr>
+              <tr><td>S</td><td>38–40</td><td>26–27</td><td>17–18</td></tr>
+              <tr><td>M</td><td>40–42</td><td>27–28</td><td>18–19</td></tr>
+              <tr><td>L</td><td>42–44</td><td>28–29</td><td>19–20</td></tr>
+              <tr><td>XL</td><td>44–46</td><td>29–30</td><td>20–21</td></tr>
+              <tr><td>XXL</td><td>46–48</td><td>30–31</td><td>21–22</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="measurement-note">
+          <strong>Important:</strong>
+          These charts are illustrative reference ranges only.
+          Actual measurements may differ by design, fabric,
+          manufacturer and fit. Always check the individual
+          product's verified measurements before ordering.
+        </div>
+
+      </section>
+
+      <!-- FIT GUIDE -->
+      <section class="measurement-section">
+
+        <p class="eyebrow">CHOOSE YOUR STYLE</p>
+        <h2>Understand the <em>fit.</em></h2>
+
+        <div class="fit-grid">
+
+          <article class="fit-card reveal">
+            <h3>Regular Fit</h3>
+            <p>
+              A balanced silhouette designed to feel comfortable
+              without being too tight or too loose.
+            </p>
+          </article>
+
+          <article class="fit-card reveal">
+            <h3>Relaxed Fit</h3>
+            <p>
+              A little extra room through the body for an easy,
+              comfortable everyday look.
+            </p>
+          </article>
+
+          <article class="fit-card reveal">
+            <h3>Oversized Fit</h3>
+            <p>
+              A deliberately looser silhouette with extra room
+              and a more relaxed appearance.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- SIZE HELP -->
+      <section class="measurement-help reveal">
+
+        <p class="eyebrow">NEED A LITTLE HELP?</p>
+
+        <h2>
+          Let's find your<br>
+          <em>perfect fit.</em>
+        </h2>
+
+        <p>
+          Not sure which size to choose? Contact our team
+          before placing your order.
+        </p>
+
+        <a class="text-link" href="./contact.html">
+          CONTACT VAYLORA →
+        </a>
+
+      </section>
+
+    </section>
+
   </main>
-  <footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="logo footer-logo" href="./index.html">VAYLORA<span class="logo-dot">.</span></a><p>WEAR YOUR WORLD.</p><span>Contemporary style for your everyday.</span></div><div class="footer-column"><h4>EXPLORE</h4><a href="./shop.html">Shop</a><a href="./about.html">Our Story</a></div><div class="footer-column"><h4>HELP</h4><a href="./contact.html">Contact</a><a href="./cart.html">Shopping bag</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="./index.html">
+          VAYLORA<span class="logo-dot">.</span>
+        </a>
+
+        <p>WEAR YOUR WORLD.</p>
+
+        <span>Contemporary style for your everyday.</span>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./about.html">Our Story</a>
+        <a href="./size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>HELP</h4>
+        <a href="./contact.html">Contact</a>
+        <a href="./cart.html">Shopping Bag</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>VAYLORA</h4>
+        <span>Wear your world.</span>
+        <span>Designed for everyday expression.</span>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.
+      </span>
+
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+
+  </footer>
+
 </body>
 </html>
