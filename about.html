@@ -2,19 +2,353 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our Story | VAYLORA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Discover the story, philosophy and vision behind VAYLORA, founded by Yadnesh R. Pathak.">
+  <title>Our Story | VAYLORA — Wear Your World</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
+
 <body>
-  <div class="announcement"><div class="announcement-track"><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span><span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span></div></div>
-  <header class="header" id="top"><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><a class="logo" href="./index.html">VAYLORA<span class="logo-dot">.</span><small>WEAR YOUR WORLD.</small><span class="founder-signature"><b>CEO &amp; FOUNDER</b><b>YADNESH R. PATHAK</b></span></a><nav class="navigation" id="navigation"><a href="./index.html">Home</a><a href="./shop.html">Shop</a><a class="active" href="./about.html">Our Story</a><a href="./size-guide.html">Size Guide</a><a href="./contact.html">Contact</a></nav><div class="header-actions"><a class="header-link" href="./shop.html">EXPLORE</a><a class="bag-button" href="./cart.html">BAG <span id="cartCount">0</span></a></div></header>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement">
+    <div class="announcement-track">
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+      <span>THE NEW STANDARD OF EVERYDAY STYLE ✳ DISCOVER VAYLORA ✳ WEAR YOUR WORLD ✳</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="top">
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+      ☰
+    </button>
+
+    <a class="logo" href="./index.html">
+      VAYLORA<span class="logo-dot">.</span>
+      <small>WEAR YOUR WORLD.</small>
+      <span class="founder-signature">
+        <b>CEO &amp; FOUNDER</b>
+        <b>YADNESH R. PATHAK</b>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="./index.html">Home</a>
+      <a href="./shop.html">Shop</a>
+      <a class="active" href="./about.html">Our Story</a>
+      <a href="./size-guide.html">Size Guide</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-link" href="./shop.html">EXPLORE</a>
+      <a class="bag-button" href="./cart.html">
+        BAG <span id="cartCount">0</span>
+      </a>
+    </div>
+
+  </header>
+
   <main>
-    <section class="page-hero about-hero"><div class="page-hero-shade"></div><div class="page-hero-content reveal"><p class="eyebrow light">THE VAYLORA STORY</p><h1>Wear your<br><em>world.</em></h1><p>Personal style. Everyday confidence.</p></div></section>
-    <section class="intro section-padding reveal"><p class="eyebrow">OUR PHILOSOPHY</p><h2>Style should feel<br><em>like you.</em></h2><p class="intro-copy">VAYLORA is being built around a simple idea: clothing should help you express who you are. We believe in versatile essentials, thoughtful choices and personal style without unnecessary complication.</p></section>
-    <section class="about-founder section-padding"><div class="founder-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Fashion portrait"></div><div class="founder-copy reveal"><p class="eyebrow">A NOTE FROM THE FOUNDER</p><h2>Built with a vision.<br><em>Worn your way.</em></h2><p>I'm building VAYLORA with the ambition to create a contemporary clothing brand that makes everyday style feel considered, confident and accessible.</p><p>Every step of this journey is an opportunity to learn, improve and create something meaningful for the people who choose to wear our brand.</p><p class="signature">Yadnesh R. Pathak<br><small>Founder, VAYLORA</small></p></div></section>
-    <section class="newsletter section-padding"><p class="eyebrow light">BE PART OF THE JOURNEY</p><h2>Your world.<br><em>Your VAYLORA.</em></h2><a class="button button-light" href="./shop.html">EXPLORE THE COLLECTION ↗</a></section>
+
+    <!-- HERO -->
+    <section class="page-hero about-hero">
+      <div class="page-hero-shade"></div>
+
+      <div class="page-hero-content reveal">
+        <p class="eyebrow light">THE VAYLORA STORY</p>
+
+        <h1>
+          Wear your<br>
+          <em>world.</em>
+        </h1>
+
+        <p>Personal style. Everyday confidence.</p>
+
+        <a href="#our-philosophy" class="btn btn-primary">
+          DISCOVER OUR STORY
+        </a>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro section-padding reveal" id="our-philosophy">
+
+      <p class="eyebrow">OUR PHILOSOPHY</p>
+
+      <h2>
+        Style should feel<br>
+        <em>like you.</em>
+      </h2>
+
+      <p class="intro-copy">
+        VAYLORA is being built around a simple idea: clothing
+        should help you express who you are. We believe in
+        versatile essentials, thoughtful choices and personal
+        style without unnecessary complication.
+      </p>
+
+    </section>
+
+    <!-- BRAND STORY -->
+    <section class="about-founder section-padding">
+
+      <div class="founder-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85"
+          alt="Contemporary fashion editorial representing VAYLORA"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="founder-copy reveal">
+
+        <p class="eyebrow">MORE THAN WHAT YOU WEAR</p>
+
+        <h2>
+          Not just fashion.<br>
+          <em>Self-expression.</em>
+        </h2>
+
+        <p>
+          What we wear is one of the simplest ways to communicate
+          who we are. It can reflect our personality, our mood,
+          our ambitions and the way we see the world.
+        </p>
+
+        <p>
+          VAYLORA aims to bring together contemporary design,
+          everyday comfort and a sense of individuality.
+          Our journey is about building a brand that people
+          can make their own.
+        </p>
+
+        <a href="./shop.html" class="text-link">
+          EXPLORE OUR COLLECTION →
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- BRAND VALUES -->
+    <section class="section-padding">
+
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">WHAT WE BELIEVE IN</p>
+          <h2>Our <em>values.</em></h2>
+        </div>
+
+        <p class="section-note">
+          The principles guiding the VAYLORA journey.
+        </p>
+      </div>
+
+      <div class="values-grid">
+
+        <article class="value-card reveal">
+          <span class="value-number">01</span>
+          <h3>Individuality</h3>
+          <p>
+            Your style belongs to you. We celebrate personal
+            expression rather than following every trend.
+          </p>
+        </article>
+
+        <article class="value-card reveal">
+          <span class="value-number">02</span>
+          <h3>Simplicity</h3>
+          <p>
+            We believe great everyday style can be effortless,
+            versatile and uncomplicated.
+          </p>
+        </article>
+
+        <article class="value-card reveal">
+          <span class="value-number">03</span>
+          <h3>Thoughtfulness</h3>
+          <p>
+            Every decision is an opportunity to improve the
+            experience, quality and value we offer.
+          </p>
+        </article>
+
+        <article class="value-card reveal">
+          <span class="value-number">04</span>
+          <h3>Ambition</h3>
+          <p>
+            We are building with curiosity, determination and
+            a commitment to learning at every step.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- VISION AND MISSION -->
+    <section class="vision-section section-padding">
+
+      <div class="vision-content reveal">
+
+        <p class="eyebrow light">OUR DIRECTION</p>
+
+        <h2>
+          A vision beyond<br>
+          <em>the ordinary.</em>
+        </h2>
+
+        <p>
+          Our vision is to build VAYLORA into a recognised
+          contemporary fashion brand that makes personal style
+          accessible and meaningful.
+        </p>
+
+      </div>
+
+      <div class="mission-content reveal">
+
+        <p class="eyebrow">OUR MISSION</p>
+
+        <h2>
+          Create. Improve.<br>
+          <em>Inspire.</em>
+        </h2>
+
+        <p>
+          To develop thoughtful clothing collections, deliver
+          a better customer experience and grow through
+          creativity, responsibility and continuous improvement.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="founder-section section-padding">
+
+      <div class="founder-copy reveal">
+
+        <p class="eyebrow">A NOTE FROM THE FOUNDER</p>
+
+        <h2>
+          Built with a vision.<br>
+          <em>Worn your way.</em>
+        </h2>
+
+        <p>
+          I'm building VAYLORA with the ambition to create a
+          contemporary clothing brand that makes everyday
+          style feel considered, confident and accessible.
+        </p>
+
+        <p>
+          This is the beginning of a journey. Every step is
+          an opportunity to learn, improve and create something
+          meaningful for the people who choose to wear our brand.
+        </p>
+
+        <p>
+          Thank you for being part of the journey.
+        </p>
+
+        <p class="signature">
+          Yadnesh R. Pathak<br>
+          <small>Founder &amp; CEO, VAYLORA</small>
+        </p>
+
+      </div>
+
+      <div class="founder-visual reveal">
+        <div class="founder-visual-inner">
+          <span class="founder-monogram">V.</span>
+          <p>VISION. IDENTITY. EXPRESSION.</p>
+          <span>VAYLORA</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="newsletter section-padding">
+
+      <p class="eyebrow light">BE PART OF THE JOURNEY</p>
+
+      <h2>
+        Your world.<br>
+        <em>Your VAYLORA.</em>
+      </h2>
+
+      <p>
+        Discover the collection and find pieces that express you.
+      </p>
+
+      <a class="button button-light" href="./shop.html">
+        EXPLORE THE COLLECTION ↗
+      </a>
+
+    </section>
+
   </main>
-  <footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="logo footer-logo" href="./index.html">VAYLORA<span class="logo-dot">.</span></a><p>WEAR YOUR WORLD.</p><span>Contemporary style for your everyday.</span></div><div class="footer-column"><h4>EXPLORE</h4><a href="./shop.html">Shop</a><a href="./size-guide.html">Size Guide</a></div><div class="footer-column"><h4>HELP</h4><a href="./contact.html">Contact</a><a href="./cart.html">Shopping bag</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="./index.html">
+          VAYLORA<span class="logo-dot">.</span>
+        </a>
+
+        <p>WEAR YOUR WORLD.</p>
+
+        <span>Contemporary style for your everyday.</span>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./about.html">Our Story</a>
+        <a href="./size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>HELP</h4>
+        <a href="./contact.html">Contact</a>
+        <a href="./cart.html">Shopping Bag</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>VAYLORA</h4>
+        <span>Wear your world.</span>
+        <span>Designed for everyday expression.</span>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="year"></span> VAYLORA. ALL RIGHTS RESERVED.
+      </span>
+
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+
+  </footer>
+
 </body>
 </html>
